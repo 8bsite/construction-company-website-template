@@ -14,18 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__bar` `.nav__num` `.nav__label` `.index` `.nav__index` `.index__close` `data-8b-section` `.chapter` `.chapter__num` `.chapter__label` `data-step`
-  - `section-script:opening`: `.wall`
-  - `section-script:crew`: `.crew__shuffle` `.crew__status` `data-message`
-  - `section-script:contact`: `.contact__form` `.contact__status`
-  - `scene-script:process-courses`: `.process__wall` `.step`
-  - `scene-script:materials-fan`: `.materials__strips` `.mat`
-  - `scene-script:work-gather`: `.work__sheet` `.work__item`
-  - `scene-script:services-index`: `.services__frame` `.services__list` `.svc`
-  - `scene-script:promise-stack`: `.promise__type`
-  - `scene-script:opening`: `.opening__ground` `.wall` `.wall__course` `.wall__block`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Fixed` is 5.
 - Chapter numbers and labels are written in each section's intro ("02 ( Services )"), in the Index list and in the footer's "Back to 01 Practice ↑" link; the top bar reads them from the sections. When you add, remove or rename a section, update all three.
 - The wall of blocks on the first screen and the process blocks are HTML and CSS, not images: restyle them through the colour variables.
@@ -37,7 +26,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
 - "Book a visit" (nav) and "Book a site visit" (first screen): now #contact; owner's target: your booking or calendar URL if you use one (or keep the anchor to the form).
-- The form in `#contact` (fields `name`, `phone`, `email`, `address`, `job`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `email`, `address`, `job`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Ashlar Build (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (30, Unsplash: opening 1, services 5, survey 1, work 12, materials 5, crew 5, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

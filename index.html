@@ -140,6 +140,11 @@
   .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-1); font-size: 17px; font-weight: 400; line-height: 1.5; letter-spacing: -0.005em; text-transform: none; font-style: normal; }
@@ -204,11 +209,10 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 <style data-8b-part="section:nav">
 @layer sections {
   #nav .nav__bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--space-3); padding: 0 var(--space-1); background: var(--color-1); border-bottom: 1px solid var(--color-4); transition: transform .5s cubic-bezier(.7, 0, .2, 1); }
-  #nav .nav__bar.is-hidden { transform: translateY(-100%); }
+  :root #nav .nav__bar:where(#nav .nav__bar[data-8b-hidden]) { transform: translateY(-100%); }
   #nav .nav__brand { justify-self: start; font-size: 18px; font-weight: 500; letter-spacing: -0.03em; }
   #nav .nav__mid { display: flex; align-items: center; gap: 18px; }
   #nav .nav__chapter { display: flex; gap: 10px; min-width: 12em; }
-  #nav .nav__arrows { display: flex; }
   #nav .nav__end { justify-self: end; display: flex; align-items: center; gap: 22px; }
   #nav .index { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 24px; padding: 12px var(--space-1) 28px; overflow-y: auto; background: var(--color-1); }
   #nav .index[hidden] { display: none; }
@@ -220,12 +224,16 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
   @media (hover: hover) { #nav .index__list a .m-text-3 { transition: transform .45s cubic-bezier(.7, 0, .2, 1); } #nav .index__list a:hover .m-text-3 { transform: translateX(14px); } }
   @media (max-width: 760px) {
     #nav .nav__bar { height: 56px; grid-template-columns: auto 1fr auto; }
-    #nav .nav__arrows, #nav .nav__cta { display: none; }
+    #nav .nav__cta { display: none; }
     #nav .nav__mid { justify-content: center; }
     #nav .nav__chapter { min-width: 0; }
     #nav .index__list { grid-template-columns: minmax(0, 1fr); }
   }
 }
+@layer sections {
+#nav #index[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#index[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -270,20 +278,8 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
     #opening .wall__course { gap: 4px; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    #opening .opening__line { animation: opening-rise .9s cubic-bezier(.2, .7, .1, 1) backwards; }
-    #opening .opening__line:nth-child(2) { animation-delay: .07s; }
-    #opening .opening__line:nth-child(3) { animation-delay: .14s; }
-    #opening .opening__lead, #opening .opening__actions { animation: opening-rise .9s .2s cubic-bezier(.2, .7, .1, 1) backwards; }
-    #opening .wall__course { animation: opening-course .8s cubic-bezier(.2, .7, .1, 1) backwards; }
     #opening .wall__course:nth-child(odd) { --opening-from: -56px; }
     #opening .wall__course:nth-child(even) { --opening-from: 56px; }
-    #opening .wall__course:nth-child(3) { animation-delay: .06s; }
-    #opening .wall__course:nth-child(4) { animation-delay: .12s; }
-    #opening .wall__course:nth-child(5) { animation-delay: .18s; }
-    #opening .wall__course:nth-child(6) { animation-delay: .24s; }
-    #opening .wall__scan { animation: opening-scan 4.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
-    #opening .wall__block--loose i { animation: opening-loose 3.4s cubic-bezier(.45, 0, .55, 1) infinite; }
-    #opening .wall.is-paused .wall__scan, #opening .wall.is-paused .wall__block--loose i { animation-play-state: paused; }
   }
   @keyframes opening-rise { from { transform: translateY(34px); opacity: .3; } }
   @keyframes opening-course { from { transform: translateX(var(--opening-from, 0px)); opacity: .2; } }
@@ -445,7 +441,6 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
   #crew .crew__head { row-gap: 24px; align-items: end; }
   #crew .crew__head h2 { grid-column: 1 / 8; }
   #crew .crew__intro { grid-column: 1 / 7; }
-  #crew .crew__tools { grid-column: 10 / 13; justify-self: end; display: flex; align-items: center; gap: 14px; }
   #crew .crew__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 40px var(--space-3); margin-top: 64px; }
   #crew .person__photo { aspect-ratio: 3 / 4; overflow: hidden; clip-path: inset(0% 0% 0% 0% round 0px); background: var(--color-4); }
   #crew .person:nth-child(5n + 2) .person__photo { aspect-ratio: 4 / 5; }
@@ -457,7 +452,6 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
   #crew figcaption .m-text-7 { font-size: clamp(18px, 1.6vw, 22px); }
   @media (max-width: 800px) {
     #crew .crew__head h2, #crew .crew__intro { grid-column: 1 / -1; }
-    #crew .crew__tools { grid-column: 1 / -1; justify-self: start; }
     #crew .crew__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; margin-top: 40px; }
   }
 }
@@ -549,275 +543,286 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
   @media (max-width: 480px) { #footer .footer__col { grid-column: 1 / -1; } }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] [data-8b-motion~="rise"] { animation-name: motion-rise-translate, motion-rise-opacity; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="frame"] { animation-name: motion-frame-clippath; animation-duration: 1.2s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="frame"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="frame"] img { animation-name: motion-frame-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="frame"].is-in img { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="measure"] :is(.m-dim__line, .m-dim-2__line) { animation-name: motion-measure-line; animation-duration: 1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="measure"] .m-dim-2__line { animation-name: motion-measure-line-2; }
-[data-8b-live] [data-8b-motion~="measure"] :is(.m-dim__label, .m-dim-2__label) { animation-name: motion-measure-label; animation-duration: 0.4s; animation-delay: 0.55s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="measure"].is-in :is(.m-dim__line, .m-dim-2__line, .m-dim__label, .m-dim-2__label) { animation-play-state: running; }
-@keyframes motion-measure-line { 0% { scale: 0 1; } 100% { scale: 1; } }
-@keyframes motion-measure-line-2 { 0% { scale: 1 0; } 100% { scale: 1; } }
+html { --ease-power3-inout: linear(0, 0.0001 6.25%, 0.002 12.5%, 0.0048 15.625%, 0.0099 18.75%, 0.0183 21.875%, 0.0313 25%, 0.0398 26.563%, 0.0501 28.125%, 0.0621 29.688%, 0.0763 31.25%, 0.0927 32.813%, 0.1117 34.375%, 0.1334 35.938%, 0.1582 37.5%, 0.1863 39.063%, 0.2179 40.625%, 0.2534 42.188%, 0.2931 43.75%, 0.3373 45.313%, 0.3862 46.875%, 0.4404 48.438%, 0.5 50%, 0.5596 51.563%, 0.6138 53.125%, 0.6627 54.688%, 0.7069 56.25%, 0.7466 57.813%, 0.7821 59.375%, 0.8137 60.938%, 0.8418 62.5%, 0.8666 64.063%, 0.8883 65.625%, 0.9073 67.188%, 0.9237 68.75%, 0.9379 70.313%, 0.9499 71.875%, 0.9602 73.438%, 0.9688 75%, 0.9817 78.125%, 0.9901 81.25%, 0.9952 84.375%, 0.998 87.5%, 0.9999 93.75%, 1); --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); --ease-expo-out: linear(0, 0.086 1.3%, 0.1291 2%, 0.1702 2.7%, 0.2463 4.1%, 0.3201 5.6%, 0.3864 7.1%, 0.4501 8.7%, 0.5071 10.3%, 0.5612 12%, 0.6122 13.8%, 0.6574 15.6%, 0.7016 17.6%, 0.7404 19.6%, 0.776 21.7%, 0.8084 23.9%, 0.8376 26.2%, 0.8648 28.7%, 0.8861 31%, 0.9058 33.5%, 0.9231 36.1%, 0.9385 38.9%, 0.9516 41.8%, 0.9629 44.9%, 0.9723 48.2%, 0.98 51.7%, 0.9903 59%, 0.9964 68%, 0.9991 79.6%, 1); }
+[data-8b-motion~="rise"] { animation-name: motion-rise-translate, motion-rise-opacity; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in { animation-play-state: running; }
+[data-8b-motion~="frame"] { animation-name: motion-frame-clippath; animation-duration: 1.2s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="frame"].is-in { animation-play-state: running; }
+[data-8b-motion~="frame"] img { animation-name: motion-frame-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="frame"].is-in img { animation-play-state: running; }
+[data-8b-motion~="measure"] > :is(.m-dim__line, .m-dim-2__line) { animation-name: motion-measure-x; animation-duration: 1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="measure"] > .m-dim-2__line { animation-name: motion-measure-y; }
+[data-8b-motion~="measure"] > :is(.m-dim__label, .m-dim-2__label) { animation-name: motion-measure-label; animation-duration: 0.4s; animation-delay: 0.55s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="measure"].is-in > * { animation-play-state: running; }
+@keyframes motion-measure-x { 0% { scale: 0 1; } 100% { scale: 1; } }
+@keyframes motion-measure-y { 0% { scale: 1 0; } 100% { scale: 1; } }
 @keyframes motion-measure-label { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes motion-rise-translate { 0% { translate: 0px 36px; } 100% { translate: 0px 0px; } }
 @keyframes motion-rise-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes motion-frame-clippath { 0% { clip-path: inset(14% 18% round 44px); } 100% { clip-path: inset(0%); } }
 @keyframes motion-frame-img-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
 }
-</style>
-<style data-8b-part="scene:opening">
-@layer scenes {
-@property --opening-hole-l { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
-@property --opening-hole-t { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
-@property --opening-hole-r { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
-@property --opening-hole-b { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
-[data-8b-live] #opening { timeline-scope: --opening-first; }
-[data-8b-live] #opening .opening__first { view-timeline: --opening-first block; }
-[data-8b-live] #opening .opening__ground, [data-8b-live] #opening .wall__level, [data-8b-live] #opening .wall__joints, [data-8b-live] #opening .opening__room img, [data-8b-live] #opening .opening__copy, [data-8b-live] #opening .opening__panel, [data-8b-live] #opening .wall__block { animation-timeline: --opening-first; animation-fill-mode: both; }
-[data-8b-live] #opening .opening__ground {
-  animation-name: opening-hole-r, opening-hole-b, opening-hole-l, opening-hole-t, opening-hole;
-  animation-timeline: --opening-first, --opening-first, --opening-first, --opening-first, --opening-first;
-  animation-range: exit-crossing 8% exit-crossing 24%, exit-crossing 8% exit-crossing 24%, exit-crossing 14% exit-crossing 74%, exit-crossing 14% exit-crossing 74%, exit-crossing 0.1% exit-crossing 100%;
-  animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), cubic-bezier(0.3333, 0.6667, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0), linear;
-  animation-fill-mode: both, both, both, both, forwards;
-}
-[data-8b-live] #opening .wall__level { animation-name: opening-fade; animation-range: exit-crossing 0% exit-crossing 6%; animation-timing-function: linear; }
-[data-8b-live] #opening .wall__joints { animation-name: opening-fade; animation-range: exit-crossing 2% exit-crossing 16%; animation-timing-function: linear; }
-[data-8b-live] #opening .opening__room img { transform-origin: 70% 60%; animation-name: opening-room; animation-range: exit-crossing 0% exit-crossing 100%; animation-timing-function: linear; }
-[data-8b-live] #opening .opening__copy { animation-name: opening-copy; animation-range: exit-crossing 22% exit-crossing 54%; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
-[data-8b-live] #opening .opening__panel { animation-name: opening-panel; animation-range: exit-crossing 66% exit-crossing 96%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #opening .wall__block {
-  --opening-at: calc(0.04 + var(--opening-c, 0) * 0.045 + var(--opening-i, 0) * 0.025);
-  --opening-dir: -1;
-  animation-name: opening-block;
-  animation-range: exit-crossing calc(var(--opening-at) * 100%) exit-crossing calc((var(--opening-at) + 0.3) * 100%);
-  animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0);
-}
-[data-8b-live] #opening .wall__block:nth-child(even) { --opening-dir: 1; }
-@keyframes opening-hole-r { from { --opening-hole-r: var(--opening-hole-r0, 100%); } to { --opening-hole-r: calc(100% + 4px); } }
-@keyframes opening-hole-b { from { --opening-hole-b: var(--opening-hole-b0, 100%); } to { --opening-hole-b: calc(100% + 4px); } }
-@keyframes opening-hole-l { from { --opening-hole-l: var(--opening-hole-l0, 0px); } to { --opening-hole-l: -4px; } }
-@keyframes opening-hole-t { from { --opening-hole-t: var(--opening-hole-t0, 0px); } to { --opening-hole-t: -4px; } }
-@keyframes opening-hole {
-  from, to { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--opening-hole-l) var(--opening-hole-t), var(--opening-hole-r) var(--opening-hole-t), var(--opening-hole-r) var(--opening-hole-b), var(--opening-hole-l) var(--opening-hole-b), var(--opening-hole-l) var(--opening-hole-t)); }
-}
-@keyframes opening-fade { to { opacity: 0; } }
-@keyframes opening-room { from { scale: 1.18; } to { scale: 1; } }
-@keyframes opening-copy { to { translate: 0 -12svh; opacity: 0; } }
-@keyframes opening-panel { from { translate: 0 90px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
-@keyframes opening-block { to { translate: calc(var(--opening-dir) * (28px + var(--opening-i, 0) * 22px)) calc((0.1 + var(--opening-c, 0) * 0.035) * -100svh); rotate: calc(var(--opening-dir) * 5deg); opacity: 0; } }
 }
 </style>
-<style data-8b-part="scene:services-index">
+<style data-8b-part="scene:services-index" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #services .services__frame img { transform-origin: 50% 100%; }
-  }
+    #services .services__frame img { transform-origin: 50% 100%; }
 }
 @layer scenes {
-[data-8b-live] #services .services__frame > img { z-index: calc(1 + var(--i) * 1); }
-[data-8b-live] #services { timeline-scope: --services-t1; --services-at: calc(45vh + var(--services-start, 0px)); }
-[data-8b-live] #services .services__list { view-timeline: --services-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #services .services__frame > img:not(:first-of-type) {
-  animation-name: services-div-services-frame-img-clippath, services-div-services-frame-img-scale;
-  animation-timeline: --services-t1;
-  animation-range: cover calc(var(--services-at) + (var(--i) - 0.8) * var(--services-unit, 54vh)) cover calc(var(--services-at) + (var(--i) - 0.2) * var(--services-unit, 54vh));
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1), cubic-bezier(0.65, 0, 0.35, 1);
-  animation-fill-mode: both, forwards; transform: none;
-}
-[data-8b-live] #services .services__frame { animation-timeline: --services-t1; animation-fill-mode: both; animation-range: cover calc(var(--services-at) + 0.2 * var(--services-unit, 54vh)) cover calc(var(--services-at) + 3.8 * var(--services-unit, 54vh)); }
-[data-8b-live] #services .services__list > li { animation-name: services-li-svc-opacity-2; animation-timeline: --services-t1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; animation-range: cover calc(var(--services-at) + (var(--i) - 0.8) * var(--services-unit, 54vh)) cover calc(var(--services-at) + (var(--i) + 0.5) * var(--services-unit, 54vh)); }
-[data-8b-live] #services .services__list > li:first-of-type { animation-name: services-li-svc-opacity; animation-range: cover calc(var(--services-at) + 0.2 * var(--services-unit, 54vh)) cover calc(var(--services-at) + 0.5 * var(--services-unit, 54vh)); }
-[data-8b-live] #services .services__list > li:last-of-type { animation-name: services-li-svc-opacity-5; animation-range: cover calc(var(--services-at) + (var(--i) - 0.8) * var(--services-unit, 54vh)) cover calc(var(--services-at) + (var(--i) - 0.5) * var(--services-unit, 54vh)); }
+#services .services__frame > img { z-index: calc(1 + var(--i) * 1); }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#services { timeline-scope: --services-t1; }
+#services .services__list { view-timeline: --services-t1 block; view-timeline-inset: 0; }
+#services .services__frame > img:nth-of-type(2) { animation-name: services-div-services-frame-img-clippath, services-div-services-frame-img-scale; animation-timeline: --services-t1; animation-timing-function: var(--ease-power2-inout), linear; animation-fill-mode: both; transform: none; }
+#services .services__frame { animation-timeline: --services-t1; animation-fill-mode: both; }
+#services .services__list > li { animation-name: services-li-svc-opacity-2; animation-timeline: --services-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#services .services__list > li:first-of-type { animation-name: services-li-svc-opacity; }
+#services .services__list > li:last-of-type { animation-name: services-li-svc-opacity-5; }
+#services .services__frame > img:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) { animation-name: services-div-services-frame-img-clippath, services-div-services-frame-img-scale; animation-timeline: --services-t1; animation-timing-function: var(--ease-power2-inout), linear; animation-fill-mode: both; transform: none; }
 @keyframes services-div-services-frame-img-clippath { 0% { clip-path: inset(100% 0% 0%); } 100% { clip-path: inset(0%); } }
+@keyframes services-div-services-frame-img-scale { 0% { scale: 1.18; } 11.1112% { scale: 1.179; } 22.2222% { scale: 1.1721; } 33.3333% { scale: 1.1533; } 44.4445% { scale: 1.1168; } 55.5555% { scale: 1.0632; } 66.6667% { scale: 1.0267; } 77.7778% { scale: 1.0079; } 88.8888% { scale: 1.001; } 100% { scale: 1; } }
 @keyframes services-div-services-frame-clippath-d { 0% { clip-path: inset(0%); } 16.6667% { clip-path: inset(3% 17%); } 27.7778% { clip-path: inset(3% 17%); } 27.7798% { clip-path: inset(3% 17% 0% 0%); } 44.4444% { clip-path: inset(0% 0% 16%); } 55.5556% { clip-path: inset(0% 0% 16%); } 72.2222% { clip-path: inset(15% 0%); } 83.3333% { clip-path: inset(15% 0%); } 83.3353% { clip-path: inset(15% 0% 0%); } 100% { clip-path: inset(0% 9% round 400px 400px 0px 0px); } }
-@keyframes services-div-services-frame-clippath-m { 0% { clip-path: inset(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 16.6667% { clip-path: inset(0%); } 27.7778% { clip-path: inset(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 44.4444% { clip-path: inset(0%); } 55.5556% { clip-path: inset(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 72.2222% { clip-path: inset(0%); } 83.3333% { clip-path: inset(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 100% { clip-path: inset(0%); } }
+@keyframes services-div-services-frame-clippath-m { 0% { clip-path: inset(0%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 16.6667% { clip-path: inset(0%); } 27.7778% { clip-path: inset(0%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 44.4444% { clip-path: inset(0%); } 55.5556% { clip-path: inset(0%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 72.2222% { clip-path: inset(0%); } 83.3333% { clip-path: inset(0%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { clip-path: inset(0%); } }
 @keyframes services-li-svc-opacity { 0% { opacity: 1; } 100% { opacity: 0.25; } }
 @keyframes services-li-svc-opacity-2 { 0% { opacity: 0.25; } 23.0769% { opacity: 1; } 76.9231% { opacity: 1; } 100% { opacity: 0.25; } }
 @keyframes services-li-svc-opacity-5 { 0% { opacity: 0.25; } 100% { opacity: 1; } }
-@keyframes services-div-services-frame-img-scale { 0% { scale: 1.18; } 100% { scale: 1; } }
-@media (width > 800px) {
-  [data-8b-live] #services .services__frame { animation-name: services-div-services-frame-clippath-d; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+@media (min-width: 801px) {
+  #services .services__frame > img:nth-of-type(2) { animation-range: cover calc(55.8vh + 27vh) cover calc(88.2vh + 27vh); }
+  #services .services__frame { animation-name: services-div-services-frame-clippath-d; animation-range: cover calc(55.8vh + 27vh) cover calc(250.2vh + 27vh); animation-timing-function: var(--ease-power2-inout); }
+  #services .services__list > li { animation-range: cover calc(1.8vh + 54vh * var(--i) + 27vh) cover calc(72vh + 54vh * var(--i) + 27vh); }
+  #services .services__list > li:first-of-type { animation-range: cover calc(55.8vh + 27vh) cover calc(72vh + 27vh); }
+  #services .services__list > li:last-of-type { animation-range: cover calc(217.8vh + 27vh) cover calc(234vh + 27vh); }
+  #services .services__frame > img:nth-of-type(3) { animation-range: cover calc(109.8vh + 27vh) cover calc(142.2vh + 27vh); }
+  #services .services__frame > img:nth-of-type(4) { animation-range: cover calc(163.8vh + 27vh) cover calc(196.2vh + 27vh); }
+  #services .services__frame > img:nth-of-type(5) { animation-range: cover calc(217.8vh + 27vh) cover calc(250.2vh + 27vh); }
 }
-@media (width <= 800px) {
-  [data-8b-live] #services .services__frame { animation-name: services-div-services-frame-clippath-m; animation-timing-function: linear; }
+@media (max-width: 800px) {
+  #services .services__frame > img:nth-of-type(2) { animation-range: cover calc(53.399vh + 21vh) cover calc(78.5961vh + 21vh); }
+  #services .services__frame { animation-name: services-div-services-frame-clippath-m; animation-range: cover calc(53.399vh + 21vh) cover calc(204.5813vh + 21vh); animation-timing-function: linear; }
+  #services .services__list > li { animation-range: cover calc(11.4039vh + 41.9951vh * var(--i) + 21vh) cover calc(65.9975vh + 41.9951vh * var(--i) + 21vh); }
+  #services .services__list > li:first-of-type { animation-range: cover calc(53.399vh + 21vh) cover calc(65.9975vh + 21vh); }
+  #services .services__list > li:last-of-type { animation-range: cover calc(179.3842vh + 21vh) cover calc(191.9828vh + 21vh); }
+  #services .services__frame > img:nth-of-type(3) { animation-range: cover calc(95.3941vh + 21vh) cover calc(120.5911vh + 21vh); }
+  #services .services__frame > img:nth-of-type(4) { animation-range: cover calc(137.3892vh + 21vh) cover calc(162.5862vh + 21vh); }
+  #services .services__frame > img:nth-of-type(5) { animation-range: cover calc(179.3842vh + 21vh) cover calc(204.5813vh + 21vh); }
 }
-}
-</style>
-<style data-8b-part="scene:work-gather">
-@layer scenes {
-[data-8b-live] #work { --work-ease: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #work .work__sheet > li { animation-name: work-gather; animation-timing-function: var(--work-ease); animation-fill-mode: both; }
-[data-8b-live] #work .work__sheet > li figcaption { animation-name: work-caption; animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes work-gather { from { translate: var(--work-x, 0px) var(--work-y, 0px); scale: var(--work-s, 1); rotate: var(--work-r, 0deg); } to { translate: 0 0; scale: 1; rotate: 0deg; } }
-@keyframes work-caption { from { opacity: 0; } to { opacity: 1; } }
-@media (width > 800px) {
-  [data-8b-live] #work { min-height: 250vh; padding-top: 0; padding-bottom: 0; view-timeline: --work-section block; }
-  [data-8b-live] #work .work__stage { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 72px 0 32px; }
-  [data-8b-live] #work .work__sheet > li { animation-timeline: --work-section; animation-range: contain calc(var(--work-a, 0) * 100%) contain calc(var(--work-b, 1) * 100%); }
-  [data-8b-live] #work .work__sheet > li figcaption { animation-timeline: --work-section; animation-range: contain calc(var(--work-ca, 0) * 100%) contain calc(var(--work-cb, 1) * 100%); }
-}
-@media (width <= 800px) {
-  [data-8b-live] #work { timeline-scope: --work-sheet; }
-  [data-8b-live] #work .work__sheet { view-timeline: --work-sheet block; }
-  [data-8b-live] #work .work__sheet > li { animation-timeline: --work-sheet; animation-range: cover calc(8vh + var(--work-a, 0) * 87vh) cover calc(8vh + var(--work-b, 1) * 87vh); }
-  [data-8b-live] #work .work__sheet > li figcaption { animation-timeline: --work-sheet; animation-range: cover calc(8vh + var(--work-ca, 0) * 87vh) cover calc(8vh + var(--work-cb, 1) * 87vh); }
 }
 }
 </style>
-<style data-8b-part="scene:materials-fan">
+<style data-8b-part="scene:work-gather" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #materials .mat__tone { display: block; position: absolute; inset: 0; pointer-events: none; }
-[data-8b-live] #materials .mat:nth-child(5n + 1) .mat__tone { background: var(--color-3); }
-[data-8b-live] #materials .mat:nth-child(5n + 2) .mat__tone { background: var(--color-4); }
-[data-8b-live] #materials .mat:nth-child(5n + 3) .mat__tone { background: var(--color-5); }
-[data-8b-live] #materials .mat:nth-child(5n + 4) .mat__tone { background: var(--color-6); }
-[data-8b-live] #materials .mat:nth-child(5n + 5) .mat__tone { background: var(--color-2); }
-[data-8b-live] #materials { timeline-scope: --materials-strips; --materials-end: 84vh; }
-[data-8b-live] #materials .materials__strips { view-timeline: --materials-strips block; }
-[data-8b-live] #materials .materials__strips > .mat {
-  animation-name: materials-unfold; animation-timeline: --materials-strips; animation-fill-mode: both;
-  animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.0019, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0457, 0.0648, 0.0892, 0.1201, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9543, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9998, 1, 1, 1);
-  animation-range: cover calc(18vh + var(--materials-a, 0) * (var(--materials-end) - 18vh)) cover calc(18vh + var(--materials-b, 1) * (var(--materials-end) - 18vh));
-}
-[data-8b-live] #materials .materials__strips > .mat > .mat__tone {
-  animation-name: materials-tone; animation-timeline: --materials-strips; animation-fill-mode: both; animation-timing-function: linear;
-  animation-range: cover calc(18vh + var(--materials-ta, 0) * (var(--materials-end) - 18vh)) cover calc(18vh + var(--materials-tb, 1) * (var(--materials-end) - 18vh));
-}
-@keyframes materials-unfold { from { translate: var(--materials-x, 0px) var(--materials-y, 0px); clip-path: inset(0px var(--materials-cr, 0px) var(--materials-cb, 0px) 0px); } to { translate: 0 0; clip-path: inset(0px); } }
-@keyframes materials-tone { from { opacity: 1; } to { opacity: 0; } }
-@media (width < 800px) {
-  [data-8b-live] #materials { --materials-end: 92vh; }
-}
-}
-</style>
-<style data-8b-part="scene:process-courses">
-@layer scenes {
-[data-8b-live] #process .process__wall > * { animation-fill-mode: both; animation-timing-function: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-@keyframes process-lay { from { translate: calc(var(--process-side) * var(--process-from)) var(--process-drop); rotate: calc(var(--process-side) * var(--process-turn)); opacity: 0; } to { translate: 0 0; rotate: 0deg; opacity: 1; } }
-@media (width >= 900px) {
-  [data-8b-live] #process { min-height: 290vh; padding-bottom: 0; view-timeline: --process-section block; }
-  [data-8b-live] #process .process__stage { position: sticky; top: 0; height: 100vh; padding: 92px 0 var(--space-1); }
-  [data-8b-live] #process .process__wall { grid-template-rows: repeat(3, minmax(0, 1fr)); }
-  [data-8b-live] #process .process__wall > * {
-    --process-side: var(--process-side-w, 1); --process-from: 75vw; --process-drop: -48px; --process-turn: 5deg;
-    animation-name: process-lay; animation-timeline: --process-section;
-    animation-range: contain calc(var(--process-a, 0) * 100%) contain calc(var(--process-b, 1) * 100%);
+@media (min-width: 801px) {
+    #work { min-height: 250vh; padding-top: 0; padding-bottom: 0; }
+    #work .work__stage { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 72px 0 32px; }
   }
-}
-@media (width < 900px) {
-  [data-8b-live] #process .process__wall > .step {
-    --process-side: var(--process-side-n, 1); --process-from: 60vw; --process-drop: 0px; --process-turn: 4deg;
-    animation-name: process-lay; animation-timeline: view(); animation-range: cover 2vh cover 38vh;
+#work .work__sheet > li { animation-name: work-gather; animation-timeline: --work-t1; animation-timing-function: linear(0, 0.001 6.25%, 0.0033 9.375%, 0.0078 12.5%, 0.0153 15.625%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1047 29.688%, 0.1221 31.25%, 0.1413 32.813%, 0.1625 34.375%, 0.1857 35.938%, 0.2109 37.5%, 0.2384 39.063%, 0.2682 40.625%, 0.3003 42.188%, 0.335 43.75%, 0.3721 45.313%, 0.412 46.875%, 0.4546 48.438%, 0.5 50%, 0.5454 51.563%, 0.588 53.125%, 0.6279 54.688%, 0.665 56.25%, 0.6997 57.813%, 0.7318 59.375%, 0.7616 60.938%, 0.7891 62.5%, 0.8143 64.063%, 0.8375 65.625%, 0.8587 67.188%, 0.8779 68.75%, 0.8953 70.313%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9847 84.375%, 0.9922 87.5%, 0.9967 90.625%, 0.999 93.75%, 1); animation-fill-mode: both; }
+#work .work__sheet > li > figure > figcaption { animation-name: work-caption; animation-timeline: --work-t1; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes work-gather { 0% { translate: var(--work-x0) var(--work-y0); scale: var(--work-s0); rotate: var(--work-r); } 100% { translate: 0px 0px; scale: 1; rotate: 0deg; } }
+@keyframes work-caption { 0% { opacity: 0; } 100% { opacity: 1; } }
+@media (min-width: 801px) {
+  #work { view-timeline: --work-t1 block; }
+  #work .work__sheet > li {
+    --work-x0: calc(0.55 * (mod(var(--i), 6) - 2.5) * (100% + var(--space-3)) + var(--work-rx) * 30vw);
+    --work-y0: calc(var(--work-ry) * 90vh + 0.6 * (round(down, var(--i) / 6) - (round(up, var(--n) / 6) - 1) / 2) * (100% + 26px));
+    --work-s0: calc(0.55 + var(--work-s));
+    animation-range: contain calc(100% * 0.04 * var(--work-d) / 1.08) contain calc(100% * (0.5 + 0.44 * var(--work-d)) / 1.08);
   }
+  #work .work__sheet > li > figure > figcaption { animation-range: contain calc(100% * (0.86 + 0.004 * var(--i)) / 1.08) contain calc(100% * (0.98 + 0.004 * var(--i)) / 1.08); }
+}
+@media (max-width: 800px) {
+  #work .work__sheet { view-timeline: --work-t1 block; }
+  #work .work__sheet > li {
+    --work-T: calc(0.976 + 0.004 * var(--n));
+    --work-x0: calc(1.05 * (mod(var(--i), 2) - 0.5) * (100% + 12px) + var(--work-rx) * 30vw);
+    --work-y0: calc((0.3 + var(--work-d)) * 60vh + var(--work-oy, 0%));
+    --work-s0: calc(0.34 + var(--work-s));
+    animation-range: cover 8vh cover calc(8vh + 87vh * (0.5 + 0.4 * var(--work-d)) / var(--work-T));
+  }
+  #work .work__sheet > li > figure > figcaption { animation-range: cover calc(8vh + 87vh * (0.86 + 0.004 * var(--i)) / var(--work-T)) cover calc(8vh + 87vh * (0.98 + 0.004 * var(--i)) / var(--work-T)); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:promise-stack">
+<style data-8b-part="scene:materials-fan" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #promise .promise__type { view-timeline: --promise-type block; }
-[data-8b-live] #promise .promise__list { view-timeline: --promise-list block; }
-[data-8b-live] #promise :is(.promise__word, .promise__copy) { font-stretch: 150%; transition: font-stretch 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
-[data-8b-live] #promise.is-narrow :is(.promise__word, .promise__copy) { font-stretch: 75%; }
-[data-8b-live] #promise .promise__copy {
-  --promise-k: 1;
-  animation-name: promise-copy-drop, promise-copy-fade;
-  animation-timeline: --promise-type;
-  animation-range: cover 5vh cover 72vh;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1), linear;
-  animation-fill-mode: both;
+#materials .materials__strips { view-timeline: --materials-t block; }
+#materials .mat { --materials-T: calc(1 + 0.06 * (var(--n) - 1)); animation-name: materials-fan; animation-timeline: --materials-t; animation-timing-function: linear(0, 0.0001 6.25%, 0.002 12.5%, 0.0048 15.625%, 0.0099 18.75%, 0.0183 21.875%, 0.0313 25%, 0.0398 26.563%, 0.0501 28.125%, 0.0621 29.688%, 0.0763 31.25%, 0.0927 32.813%, 0.1117 34.375%, 0.1334 35.938%, 0.1582 37.5%, 0.1863 39.063%, 0.2179 40.625%, 0.2534 42.188%, 0.2931 43.75%, 0.3373 45.313%, 0.3862 46.875%, 0.4404 48.438%, 0.5 50%, 0.5596 51.563%, 0.6138 53.125%, 0.6627 54.688%, 0.7069 56.25%, 0.7466 57.813%, 0.7821 59.375%, 0.8137 60.938%, 0.8418 62.5%, 0.8666 64.063%, 0.8883 65.625%, 0.9073 67.188%, 0.9237 68.75%, 0.9379 70.313%, 0.9499 71.875%, 0.9602 73.438%, 0.9688 75%, 0.9817 78.125%, 0.9901 81.25%, 0.9952 84.375%, 0.998 87.5%, 0.9999 93.75%, 1); animation-fill-mode: both; }
+#materials .mat__tone { display: block; position: absolute; inset: 0; pointer-events: none; animation-name: materials-tone; animation-timeline: --materials-t; animation-timing-function: linear; animation-fill-mode: both; }
+#materials .mat:nth-child(5n + 1) .mat__tone { background: var(--color-3); }
+#materials .mat:nth-child(5n + 2) .mat__tone { background: var(--color-4); }
+#materials .mat:nth-child(5n + 3) .mat__tone { background: var(--color-5); }
+#materials .mat:nth-child(5n + 4) .mat__tone { background: var(--color-6); }
+#materials .mat:nth-child(5n + 5) .mat__tone { background: var(--color-2); }
+@keyframes materials-fan { 0% { translate: var(--materials-x0, 0px) var(--materials-y0, 0px); clip-path: var(--materials-clip0); } 100% { translate: 0px 0px; clip-path: inset(0px 0px 0px 0px); } }
+@keyframes materials-tone { 0% { opacity: 1; } 100% { opacity: 0; } }
+@media (min-width: 800px) {
+  #materials .mat { --materials-x0: calc((var(--n) - var(--i)) * (100% - 26px) + (var(--n) - 1 - var(--i)) * var(--space-3)); --materials-clip0: inset(0px calc(100% - 26px) 0px 0px); animation-range: cover calc(18vh + 66vh * (0.06 * var(--i)) / var(--materials-T)) cover calc(18vh + 66vh * (0.06 * var(--i) + 1) / var(--materials-T)); }
+  #materials .mat__tone { animation-range: cover calc(18vh + 66vh * (0.6 + 0.06 * var(--i)) / var(--materials-T)) cover calc(18vh + 66vh * (0.95 + 0.06 * var(--i)) / var(--materials-T)); }
 }
-[data-8b-live] #promise .promise__copy + .promise__copy { --promise-k: 2; }
-[data-8b-live] #promise .promise__copy + .promise__copy + .promise__copy { --promise-k: 3; }
-[data-8b-live] #promise .promise__copy + .promise__copy + .promise__copy + .promise__copy { --promise-k: 4; }
-[data-8b-live] #promise .promise__list > li > .promise__rule { animation-name: promise-rule; animation-timeline: --promise-list; animation-range: cover calc(12vh + 5.5vh * var(--i)) cover calc(34vh + 5.5vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-@keyframes promise-copy-drop { from { translate: 0 calc(var(--promise-k) * -62%); } to { translate: 0 0; } }
-@keyframes promise-copy-fade { 0%, 94% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes promise-rule { 0% { scale: 0 1; } 100% { scale: 1; } }
+@media (max-width: 799.98px) {
+  #materials .mat { --materials-y0: calc(var(--i) * (6px - 100%)); --materials-clip0: inset(0px 0px calc(100% - 16px) 0px); animation-range: cover calc(18vh + 74vh * (0.06 * var(--i)) / var(--materials-T)) cover calc(18vh + 74vh * (0.06 * var(--i) + 1) / var(--materials-T)); }
+  #materials .mat__tone { animation-range: cover calc(18vh + 74vh * (0.6 + 0.06 * var(--i)) / var(--materials-T)) cover calc(18vh + 74vh * (0.95 + 0.06 * var(--i)) / var(--materials-T)); }
+}
+}
 }
 </style>
-<style data-8b-part="scene:reviews-stack">
+<style data-8b-part="scene:process-courses" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #reviews .review { position: sticky; }
+@media (min-width: 900px) {
+    #process { min-height: 290vh; padding-bottom: 0; }
+    #process .process__stage { position: sticky; top: 0; height: 100vh; padding: 92px 0 var(--space-1); }
+    #process .process__wall { grid-template-rows: repeat(3, minmax(0, 1fr)); }
   }
+@keyframes process-lay { 0% { translate: calc(var(--process-side) * 75vw) -48px; rotate: calc(var(--process-side) * 5deg); opacity: 0; } 100% { translate: 0px 0px; rotate: 0deg; opacity: 1; } }
+@keyframes process-li-step-translate-m { 0% { translate: var(--process-li-step-translate-from, -60vw) 0px; } 100% { translate: 0px 0px; } }
+@keyframes process-li-step-rotate-m { 0% { rotate: var(--process-li-step-rotate-from, -4deg); } 100% { rotate: 0deg; } }
+@keyframes process-li-step-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@media (min-width: 900px) {
+  #process { view-timeline: --process-t1 block; }
+  #process .process__wall > * { --process-side: calc(2 * mod(var(--i), 2) - 1); --process-T: calc(0.7 * var(--n) + 0.6); animation-name: process-lay; animation-timeline: --process-t1; animation-range: contain calc(100% * 0.7 * var(--i) / var(--process-T)) contain calc(100% * (0.7 * var(--i) + 1) / var(--process-T)); animation-timing-function: linear(0, 0.0611 1.563%, 0.1193 3.125%, 0.1747 4.688%, 0.2275 6.25%, 0.2777 7.813%, 0.3255 9.375%, 0.3708 10.938%, 0.4138 12.5%, 0.4546 14.063%, 0.4932 15.625%, 0.5297 17.188%, 0.5642 18.75%, 0.5968 20.313%, 0.6275 21.875%, 0.6564 23.438%, 0.6836 25%, 0.7331 28.125%, 0.7766 31.25%, 0.8145 34.375%, 0.8474 37.5%, 0.8757 40.625%, 0.8999 43.75%, 0.9203 46.875%, 0.9375 50%, 0.9517 53.125%, 0.9634 56.25%, 0.9728 59.375%, 0.9802 62.5%, 0.9905 68.75%, 0.9961 75%, 0.9988 81.25%, 0.9998 87.5%, 1); animation-fill-mode: both; }
+}
+@media (max-width: 899.98px) {
+  #process .process__wall > .step { view-timeline: --process-item block; animation-name: process-li-step-translate-m, process-li-step-rotate-m, process-li-step-opacity; animation-timeline: --process-item; animation-range: cover 2vh cover 38vh; animation-timing-function: linear(0, 0.0611 1.563%, 0.1193 3.125%, 0.1747 4.688%, 0.2275 6.25%, 0.2777 7.813%, 0.3255 9.375%, 0.3708 10.938%, 0.4138 12.5%, 0.4546 14.063%, 0.4932 15.625%, 0.5297 17.188%, 0.5642 18.75%, 0.5968 20.313%, 0.6275 21.875%, 0.6564 23.438%, 0.6836 25%, 0.7331 28.125%, 0.7766 31.25%, 0.8145 34.375%, 0.8474 37.5%, 0.8757 40.625%, 0.8999 43.75%, 0.9203 46.875%, 0.9375 50%, 0.9517 53.125%, 0.9634 56.25%, 0.9728 59.375%, 0.9802 62.5%, 0.9905 68.75%, 0.9961 75%, 0.9988 81.25%, 0.9998 87.5%, 1); animation-fill-mode: both; }
+}
+}
+}
+</style>
+<style data-8b-part="scene:promise-stack" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#promise .promise__type { view-timeline: --promise-t1 block; }
+#promise .promise__list { view-timeline: --promise-t2 block; }
+#promise .promise__fit { display: inline-block; transform-origin: 0 50%; animation-name: promise-narrow; animation-timing-function: linear; }
+#promise .promise__copy { --promise-drop: calc(-62% * sibling-index()); transform-origin: 0 50%; animation-name: promise-narrow, promise-drop, promise-fade; animation-timing-function: linear, linear(0, 0.001 6.25%, 0.0033 9.375%, 0.0078 12.5%, 0.0153 15.625%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1047 29.688%, 0.1221 31.25%, 0.1413 32.813%, 0.1625 34.375%, 0.1857 35.938%, 0.2109 37.5%, 0.2384 39.063%, 0.2682 40.625%, 0.3003 42.188%, 0.335 43.75%, 0.3721 45.313%, 0.412 46.875%, 0.4546 48.438%, 0.5 50%, 0.5454 51.563%, 0.588 53.125%, 0.6279 54.688%, 0.665 56.25%, 0.6997 57.813%, 0.7318 59.375%, 0.7616 60.938%, 0.7891 62.5%, 0.8143 64.063%, 0.8375 65.625%, 0.8587 67.188%, 0.8779 68.75%, 0.8953 70.313%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9847 84.375%, 0.9922 87.5%, 0.9967 90.625%, 0.999 93.75%, 1), linear; }
+#promise .promise__fit, #promise .promise__copy { animation-timeline: --promise-t1; animation-range: cover 5vh cover 72vh; animation-fill-mode: both; }
+#promise .promise__list > li > .promise__rule { animation-name: promise-span-promise-rule-scale; animation-timeline: --promise-t2; animation-range: cover calc(12vh + 5.5vh * var(--i)) cover calc(34vh + 5.5vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes promise-narrow { 0% { scale: 1.7290 1; } 2.5% { scale: 1.7290 1; } 5% { scale: 1.7287 1; } 7.5% { scale: 1.7279 1; } 10% { scale: 1.7263 1; } 12.5% { scale: 1.7238 1; } 15% { scale: 1.7200 1; } 17.5% { scale: 1.7147 1; } 20% { scale: 1.7076 1; } 22.5% { scale: 1.6985 1; } 25% { scale: 1.6872 1; } 27.5% { scale: 1.6733 1; } 30% { scale: 1.6566 1; } 32.5% { scale: 1.6363 1; } 35% { scale: 1.6126 1; } 37.5% { scale: 1.5855 1; } 40% { scale: 1.5551 1; } 42.5% { scale: 1.5206 1; } 45% { scale: 1.4812 1; } 47.5% { scale: 1.4376 1; } 50% { scale: 1.3898 1; } 52.5% { scale: 1.3409 1; } 55% { scale: 1.2950 1; } 57.5% { scale: 1.2527 1; } 60% { scale: 1.2115 1; } 62.5% { scale: 1.1746 1; } 65% { scale: 1.1421 1; } 67.5% { scale: 1.1139 1; } 70% { scale: 1.0897 1; } 72.5% { scale: 1.0691 1; } 75% { scale: 1.0519 1; } 77.5% { scale: 1.0379 1; } 80% { scale: 1.0266 1; } 82.5% { scale: 1.0178 1; } 85% { scale: 1.0112 1; } 87.5% { scale: 1.0065 1; } 90% { scale: 1.0033 1; } 92.5% { scale: 1.0014 1; } 95% { scale: 1.0004 1; } 97.5% { scale: 1.0001 1; } 100% { scale: 1.0000 1; } }
+@keyframes promise-drop { 0% { translate: 0px var(--promise-drop); } 100% { translate: 0px 0px; } }
+@keyframes promise-fade { 0% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes promise-span-promise-rule-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+}
+}
+</style>
+<style data-8b-part="scene:reviews-stack" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+    #reviews .review { position: sticky; }
 }
 @layer scenes {
-[data-8b-live] #reviews .reviews__stack > li { top: calc(calc(0px + var(--i) * 16px) + 12vh); }
-[data-8b-live] #reviews { timeline-scope: --reviews-t1, --reviews-t2, --reviews-t3; }
-[data-8b-live] #reviews .m-surface-2, [data-8b-live] #reviews .m-surface-3, [data-8b-live] #reviews .m-surface { animation-name: reviews-li-review-scale; transform: none; }
-[data-8b-live] #reviews .m-surface-2, [data-8b-live] #reviews .m-surface-3, [data-8b-live] #reviews .m-surface, [data-8b-live] #reviews .m-surface > .review__body, [data-8b-live] #reviews .m-surface-2 > .review__body, [data-8b-live] #reviews .m-surface-3 > .review__body { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #reviews .m-surface-2 { view-timeline: --reviews-t1 block; view-timeline-inset: 0; animation-timeline: --reviews-t2; }
-[data-8b-live] #reviews .m-surface-3 { view-timeline: --reviews-t2 block; view-timeline-inset: 0; animation-timeline: --reviews-t3; }
-[data-8b-live] #reviews .m-surface-4 { view-timeline: --reviews-t3 block; view-timeline-inset: 0; }
-[data-8b-live] #reviews .m-surface { animation-timeline: --reviews-t1; }
-[data-8b-live] #reviews .m-surface > .review__body { animation-name: reviews-blockquote-review-body-opacity; animation-timeline: --reviews-t1; }
-[data-8b-live] #reviews .m-surface-2 > .review__body { animation-name: reviews-blockquote-review-body-opacity; animation-timeline: --reviews-t2; }
-[data-8b-live] #reviews .m-surface-3 > .review__body { animation-name: reviews-blockquote-review-body-opacity; animation-timeline: --reviews-t3; }
+#reviews .reviews__stack > li { top: calc(calc(0px + var(--i) * 16px) + 12vh); }
+#reviews { timeline-scope: --reviews-t1, --reviews-t2, --reviews-t3; }
+#reviews .m-surface-2, #reviews .m-surface-3, #reviews .m-surface { animation-name: reviews-li-review-scale; transform: none; }
+#reviews .m-surface-2, #reviews .m-surface-3, #reviews .m-surface, #reviews .m-surface > .review__body, #reviews .m-surface-2 > .review__body, #reviews .m-surface-3 > .review__body { animation-timing-function: linear; animation-fill-mode: both; }
+#reviews .m-surface-2 { view-timeline: --reviews-t1 block; view-timeline-inset: 0; animation-timeline: --reviews-t2; }
+#reviews .m-surface-3 { view-timeline: --reviews-t2 block; view-timeline-inset: 0; animation-timeline: --reviews-t3; }
+#reviews .m-surface-4 { view-timeline: --reviews-t3 block; view-timeline-inset: 0; }
+#reviews .m-surface { animation-timeline: --reviews-t1; }
+#reviews .m-surface > .review__body { animation-name: reviews-blockquote-review-body-opacity; animation-timeline: --reviews-t1; }
+#reviews .m-surface-2 > .review__body { animation-name: reviews-blockquote-review-body-opacity; animation-timeline: --reviews-t2; }
+#reviews .m-surface-3 > .review__body { animation-name: reviews-blockquote-review-body-opacity; animation-timeline: --reviews-t3; }
 @keyframes reviews-li-review-scale { 0% { scale: 1; } 100% { scale: 0.92; } }
 @keyframes reviews-blockquote-review-body-opacity { 0% { opacity: 1; } 100% { opacity: 0.3; } }
 @media (min-width: 801px) {
-  [data-8b-live] #reviews .m-surface-2 { animation-range: cover 28vh cover calc(100vh - 128px); }
-  [data-8b-live] #reviews .m-surface-3 { animation-range: cover 28vh cover calc(100vh - 144px); }
-  [data-8b-live] #reviews .m-surface, [data-8b-live] #reviews .m-surface > .review__body { animation-range: cover 28vh cover calc(100vh - 112px); }
-  [data-8b-live] #reviews .m-surface-2 > .review__body { animation-range: cover 28vh cover calc(100vh - 128px); }
-  [data-8b-live] #reviews .m-surface-3 > .review__body { animation-range: cover 28vh cover calc(100vh - 144px); }
+  #reviews .m-surface-2 { animation-range: cover 28vh cover calc(100vh - 128px); }
+  #reviews .m-surface-3 { animation-range: cover 28vh cover calc(100vh - 144px); }
+  #reviews .m-surface, #reviews .m-surface > .review__body { animation-range: cover 28vh cover calc(100vh - 112px); }
+  #reviews .m-surface-2 > .review__body { animation-range: cover 28vh cover calc(100vh - 128px); }
+  #reviews .m-surface-3 > .review__body { animation-range: cover 28vh cover calc(100vh - 144px); }
 }
 @media (max-width: 800px) {
-  [data-8b-live] #reviews .m-surface-2 { animation-range: cover 28vh cover calc(100vh - 129.4px); }
-  [data-8b-live] #reviews .m-surface-3 { animation-range: cover 28vh cover calc(100vh - 145.4px); }
-  [data-8b-live] #reviews .m-surface, [data-8b-live] #reviews .m-surface > .review__body { animation-range: cover 28vh cover calc(100vh - 113.4px); }
-  [data-8b-live] #reviews .m-surface-2 > .review__body { animation-range: cover 28vh cover calc(100vh - 129.4px); }
-  [data-8b-live] #reviews .m-surface-3 > .review__body { animation-range: cover 28vh cover calc(100vh - 145.4px); }
+  #reviews .m-surface-2 { animation-range: cover 28vh cover calc(100vh - 129.4px); }
+  #reviews .m-surface-3 { animation-range: cover 28vh cover calc(100vh - 145.4px); }
+  #reviews .m-surface, #reviews .m-surface > .review__body { animation-range: cover 28vh cover 86.0296vh; }
+  #reviews .m-surface-2 > .review__body { animation-range: cover 28vh cover calc(100vh - 129.4px); }
+  #reviews .m-surface-3 > .review__body { animation-range: cover 28vh cover calc(100vh - 145.4px); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:contact-lines">
+<style data-8b-part="scene:contact-lines" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #contact-title { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .contact__form { view-timeline: --contact-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .contact__line--a, [data-8b-live] #contact .contact__line--b { animation-timeline: --contact-t1; animation-range: cover 0% cover 78vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #contact .contact__line--a { animation-name: contact-span-contact-line-translate; animation-fill-mode: both; transform: none; }
-[data-8b-live] #contact .contact__line--b { animation-name: contact-span-contact-line-translate-2; animation-fill-mode: both; transform: none; }
-[data-8b-live] #contact .contact__sheet { animation-name: contact-span-contact-sheet-scale; animation-timeline: --contact-t2; animation-range: cover 12vh cover 65vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#contact-title { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+#contact .contact__form { view-timeline: --contact-t2 block; view-timeline-inset: 0; }
+#contact .contact__line--a, #contact .contact__line--b { animation-timeline: --contact-t1; animation-range: cover 0% cover 78vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#contact .contact__line--a { animation-name: contact-span-contact-line-translate; animation-fill-mode: both; transform: none; }
+#contact .contact__line--b { animation-name: contact-span-contact-line-translate-2; animation-fill-mode: both; transform: none; }
+#contact .contact__sheet { animation-name: contact-span-contact-sheet-scale; animation-timeline: --contact-t2; animation-range: cover 12vh cover 65vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
 @keyframes contact-span-contact-line-translate { 0% { translate: 38vw 0px; } 100% { translate: 0px 0px; } }
 @keyframes contact-span-contact-line-translate-2 { 0% { translate: -38vw 0px; } 100% { translate: 0px 0px; } }
 @keyframes contact-span-contact-sheet-scale { 0% { scale: 1 0.03; } 100% { scale: 1; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --opening-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-b { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-c { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --opening-k { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+    #opening .opening__line { animation: opening-rise .9s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .opening__line:nth-child(2) { animation-delay: .07s; }
+    #opening .opening__line:nth-child(3) { animation-delay: .14s; }
+    #opening .opening__lead, #opening .opening__actions { animation: opening-rise .9s .2s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .wall__course { animation: opening-course .8s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .wall__course:nth-child(3) { animation-delay: .06s; }
+    #opening .wall__course:nth-child(4) { animation-delay: .12s; }
+    #opening .wall__course:nth-child(5) { animation-delay: .18s; }
+    #opening .wall__course:nth-child(6) { animation-delay: .24s; }
+    #opening .wall__scan { animation: opening-scan 4.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+    #opening .wall__block--loose i { animation: opening-loose 3.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+}
+@layer scenes {
+#opening { view-timeline: --opening-t block; }
+#opening .opening__ground { clip-path: polygon(evenodd, 0px 0px, 100% 0px, 100% 100%, 0px 100%, 0px 0px, calc(var(--opening-wall-x, 0px) * (1 - var(--opening-b)) - 4px * var(--opening-b)) calc(var(--opening-wall-y, 0px) * (1 - var(--opening-b)) - 4px * var(--opening-b)), calc((var(--opening-wall-x, 0px) + var(--opening-wall-w, 0px)) * (1 - var(--opening-a)) + (100% + 4px) * var(--opening-a)) calc(var(--opening-wall-y, 0px) * (1 - var(--opening-b)) - 4px * var(--opening-b)), calc((var(--opening-wall-x, 0px) + var(--opening-wall-w, 0px)) * (1 - var(--opening-a)) + (100% + 4px) * var(--opening-a)) calc((var(--opening-wall-y, 0px) + var(--opening-wall-h, 0px)) * (1 - var(--opening-a)) + (100% + 4px) * var(--opening-a)), calc(var(--opening-wall-x, 0px) * (1 - var(--opening-b)) - 4px * var(--opening-b)) calc((var(--opening-wall-y, 0px) + var(--opening-wall-h, 0px)) * (1 - var(--opening-a)) + (100% + 4px) * var(--opening-a)), calc(var(--opening-wall-x, 0px) * (1 - var(--opening-b)) - 4px * var(--opening-b)) calc(var(--opening-wall-y, 0px) * (1 - var(--opening-b)) - 4px * var(--opening-b))); animation-name: opening-hole-a, opening-hole-b, opening-still; animation-timeline: --opening-t; animation-range: cover calc(100vh + 8vh) cover calc(100vh + 24vh), cover calc(100vh + 14vh) cover calc(100vh + 74vh), cover 100vh cover calc(100vh + 1px); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0), linear; animation-fill-mode: both, both, backwards; }
+#opening .wall__level, #opening .wall__joints { animation-name: opening-fade; animation-timeline: --opening-t; animation-timing-function: linear; animation-fill-mode: both; }
+#opening .wall__level { animation-range: cover calc(100vh + 0vh) cover calc(100vh + 6vh); }
+#opening .wall__joints { animation-range: cover calc(100vh + 2vh) cover calc(100vh + 16vh); }
+#opening .opening__room img { transform-origin: 70% 60%; animation-name: opening-room; animation-timeline: --opening-t; animation-range: cover calc(100vh + 0vh) cover calc(100vh + 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+#opening .opening__copy { animation-name: opening-copy; animation-timeline: --opening-t; animation-range: cover calc(100vh + 22vh) cover calc(100vh + 54vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+#opening .opening__panel { animation-name: opening-panel; animation-timeline: --opening-t; animation-range: cover calc(100vh + 66vh) cover calc(100vh + 96vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+#opening .wall__course { --opening-c: calc(sibling-index() - 2); }
+#opening .wall__block { --opening-k: calc(sibling-index() - 1); --opening-side: calc(2 * mod(var(--opening-k), 2) - 1); --opening-at: calc(4vh + 4.5vh * var(--opening-c) + 2.5vh * var(--opening-k)); animation-name: opening-block; animation-timeline: --opening-t; animation-range: cover calc(100vh + var(--opening-at)) cover calc(130vh + var(--opening-at)); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); animation-fill-mode: both; }
+@keyframes opening-hole-a { 0% { --opening-a: 0; } 100% { --opening-a: 1; } }
+@keyframes opening-hole-b { 0% { --opening-b: 0; } 100% { --opening-b: 1; } }
+@keyframes opening-still { 0% { clip-path: none; } 100% { clip-path: none; } }
+@keyframes opening-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-room { 0% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes opening-copy { 0% { translate: 0px 0px; opacity: 1; } 100% { translate: 0px -12vh; opacity: 0; } }
+@keyframes opening-panel { 0% { translate: 0px 90px; opacity: 0; } 100% { translate: 0px 0px; opacity: 1; } }
+@keyframes opening-block { 0% { translate: 0px 0px; rotate: 0deg; opacity: 1; } 100% { translate: calc(var(--opening-side) * (28px + 22px * var(--opening-k))) calc(-10vh - 3.5vh * var(--opening-c)); rotate: calc(var(--opening-side) * 5deg); opacity: 0; } }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: top bar: wordmark, current chapter with previous/next arrows, Book a visit, Index overlay -->
 <header id="nav" data-8b-section="navigation">
-  <div class="nav__bar">
+  <div class="nav__bar" data-8b-bar="hide" data-8b-bar-after="112px">
     <a class="nav__brand" href="#opening">Ashlar Build</a>
     <div class="nav__mid">
       <p class="nav__chapter m-text-4"><span class="visually-hidden">Current chapter: </span><span class="nav__num">01</span><span class="nav__label">( Practice )</span></p>
-      <div class="nav__arrows">
-        <button class="m-icon-btn" type="button" aria-label="Previous chapter" data-step="-1"><svg class="m-icon-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="m-icon-btn" type="button" aria-label="Next chapter" data-step="1"><svg class="m-icon-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-      </div>
     </div>
     <nav class="nav__end" aria-label="Main">
       <a class="m-link nav__cta" href="#contact">Book a visit</a>
-      <button class="m-btn-2 nav__index" type="button" aria-expanded="false" aria-controls="index"><span class="m-btn-2__label">Index</span></button>
+      <button class="m-btn-2 nav__index" type="button" popovertarget="index"><span class="m-btn-2__label">Index</span></button>
     </nav>
   </div>
-  <div class="index" id="index" role="dialog" aria-modal="true" aria-label="Index of chapters" hidden>
+  <div class="index" id="index" role="dialog" aria-modal="true" aria-label="Index of chapters" popover>
     <div class="index__top">
       <span class="m-text-8">( Index )</span>
-      <button class="m-icon-btn index__close" type="button" aria-label="Close index"><svg class="m-icon-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <button class="m-icon-btn index__close" type="button" aria-label="Close index" popovertarget="index" popovertargetaction="hide" autofocus><svg class="m-icon-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
-    <ol class="index__list" data-8b-items=":scope > li">
+    <ol class="index__list" data-8b-items>
       <li><a href="#opening"><span class="index__num m-text-8">01</span><span class="m-text-3">Practice</span></a></li>
       <li><a href="#services"><span class="index__num m-text-8">02</span><span class="m-text-3">Services</span></a></li>
       <li><a href="#survey"><span class="index__num m-text-8">03</span><span class="m-text-3">Survey</span></a></li>
@@ -852,7 +857,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </div>
     </div>
-    <div class="wall" aria-hidden="true">
+    <div class="wall" aria-hidden="true" data-8b-box="opening-wall@section">
       <div class="wall__joints"></div>
       <div class="wall__course"><span class="wall__block wall__block--b"><i></i></span><span class="wall__block wall__block--a"><i></i></span><span class="wall__block wall__block--b"><i></i></span></div>
       <div class="wall__course"><span class="wall__block wall__block--half wall__block--a"><i></i></span><span class="wall__block wall__block--c"><i></i></span><span class="wall__block wall__block--b"><i></i></span><span class="wall__block wall__block--half wall__block--a"><i></i></span></div>
@@ -881,14 +886,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="services-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">Five kinds of job, one way of working</h2>
     <p class="m-text-5"><span class="chapter m-text-8"><span class="chapter__num">02</span><span class="chapter__label">( Services )</span></span>We only take on what our own crew can build well, start to finish.</p>
   </div>
-  <div class="services__frame" data-8b-items=":scope > img" data-8b-fixed="5">
+  <div class="services__frame" data-8b-items data-8b-fixed="5">
     <img src="https://images.unsplash.com/photo-1638541363822-6f4c189b5cf7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bW9kZXJuJTIwa2l0Y2hlbiUyMGludGVyaW9yJTIwd2hpdGV8ZW58MXwwfHx8MTc5MTM2NTgyMHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=840&amp;q=60" width="1600" height="1067" alt="A white kitchen with flat cabinets, a stone worktop and steel appliances" loading="lazy">
     <img src="https://images.unsplash.com/photo-1691036365036-71da57ac5919?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YmF0aHJvb20lMjB0aWxlcyUyMGludGVyaW9yfGVufDF8MXx8fDE3OTEzNjU4MjF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" width="1600" height="2000" alt="A narrow bathroom with plaster-pink walls, a ribbed door and black fittings" loading="lazy">
     <img src="https://images.unsplash.com/photo-1723257124316-e1795861c8c8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bG9mdCUyMGNvbnZlcnNpb24lMjBiZWRyb29tfGVufDF8MHx8fDE3OTEzNjU4NDZ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=840&amp;q=60" width="1600" height="1067" alt="An attic bedroom under a sloping ceiling with a skylight" loading="lazy">
     <img src="https://images.unsplash.com/photo-1754063257992-bb9eabdbdd86?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Z2xhc3MlMjByZWFyJTIwZXh0ZW5zaW9uJTIwaG91c2V8ZW58MXwwfHx8MTc5MTM2NTgyMnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=710&amp;q=60" width="1600" height="1272" alt="A white rear extension with wide glass doors on to a paved yard" loading="lazy">
     <img src="https://images.unsplash.com/photo-1556971014-c739dd2a762f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YnJvd25zdG9uZSUyMGludGVyaW9yJTIwc3RhaXJjYXNlfGVufDF8MXx8fDE3OTEzNjU4MjN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" width="1600" height="2133" alt="A restored curved staircase with a dark green wall and a tall window" loading="lazy">
   </div>
-  <ul class="services__list" data-8b-items=":scope > li">
+  <ul class="services__list" data-8b-items>
     <li class="svc">
       <h3 class="m-text-7">Kitchens</h3>
       <p class="m-text">Layouts that move plumbing and walls, not just doors. Cabinetry made in our own shop in Gowanus.</p>
@@ -931,11 +936,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <span class="survey__x survey__x--br" aria-hidden="true"></span>
       <div class="m-dim survey__width" data-8b-motion="measure" data-8b-enter="86%"><span class="m-dim__line"></span><span class="m-dim__label">Width 15′ 10″</span></div>
       <div class="m-dim-2 survey__height" data-8b-motion="measure" data-8b-enter="86%"><span class="m-dim-2__line"></span><span class="m-dim-2__label">Height 9′ 8″</span></div>
-      <div class="survey__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1656733911001-16912b79d2bf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8aG91c2UlMjByZW5vdmF0aW9uJTIwaW50ZXJpb3IlMjBndXR0ZWR8ZW58MXwwfHx8MTc5MTM2NTg0N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=990&amp;q=60" width="1600" height="1069" alt="A parlour floor stripped back to its joists and old brick before the work begins" loading="lazy"></div>
+      <div class="survey__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1656733911001-16912b79d2bf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8aG91c2UlMjByZW5vdmF0aW9uJTIwaW50ZXJpb3IlMjBndXR0ZWR8ZW58MXwwfHx8MTc5MTM2NTg0N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=820&amp;q=60" width="1600" height="1069" alt="A parlour floor stripped back to its joists and old brick before the work begins" loading="lazy"></div>
     </div>
     <figcaption class="m-text-8">( Parlour floor, Clinton Hill — the day of the survey )</figcaption>
   </figure>
-  <ol class="survey__notes" data-8b-items=":scope > li">
+  <ol class="survey__notes" data-8b-items>
     <li data-8b-motion="rise" data-8b-enter="92%"><p class="note__label m-text-8"><span>01</span><span>( Measure )</span></p><p class="m-text">Every wall, opening and floor level, drawn to the quarter inch and sent to you as a PDF.</p></li>
     <li data-8b-motion="rise" data-8b-enter="92%"><p class="note__label m-text-8"><span>02</span><span>( Open up )</span></p><p class="m-text">With your permission we lift a board or two: joists and wiring decide the price, not guesses.</p></li>
     <li data-8b-motion="rise" data-8b-enter="92%"><p class="note__label m-text-8"><span>03</span><span>( Price )</span></p><p class="m-text">One number per room, itemised and valid for sixty days. Changes are priced before they are built.</p></li>
@@ -950,19 +955,19 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="work-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">Rooms we handed back</h2>
     <p class="work__intro m-text-5" data-8b-motion="rise" data-8b-enter="92%"><span class="chapter m-text-4"><span class="chapter__num">04</span><span class="chapter__label">( Work )</span></span>Twelve rooms from the last eighteen months, photographed the week the keys went back.</p>
   </div>
-  <ul class="work__sheet" data-8b-items=":scope > li" data-8b-fixed="12">
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1669476441555-3d8d8200e5fe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8b2FrJTIwZmxvb3IlMjBpbnRlcmlvciUyMGRldGFpbHxlbnwxfDF8fHwxNzkxMzY1ODQ4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=60" width="1600" height="2400" alt="Oak floorboards in low sun beside a tall window" loading="lazy"></div><figcaption class="m-text-4">Living room — Clinton Hill</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1722942116037-97e84b56c990?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8b2FrJTIwZmxvb3IlMjBpbnRlcmlvciUyMGRldGFpbHxlbnwxfDF8fHwxNzkxMzY1ODQ4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;q=60" width="1600" height="2400" alt="A white panelled door opening on to a herringbone oak floor" loading="lazy"></div><figcaption class="m-text-4">Hall and doors — Ditmas Park</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1750658080060-54668f9dd29a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8a2l0Y2hlbiUyMGRldGFpbCUyMHNpbmslMjB3aW5kb3d8ZW58MXwxfHx8MTc5MTM2NTg0OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=180&amp;q=60" width="1600" height="2400" alt="Morning light through a kitchen window over the sink" loading="lazy"></div><figcaption class="m-text-4">Kitchen window — Bed-Stuy</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1758565810995-bee5d73315f0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2l0Y2hlbiUyMGRldGFpbCUyMHNpbmslMjB3aW5kb3d8ZW58MXwxfHx8MTc5MTM2NTg0OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=170&amp;q=60" width="1600" height="2251" alt="A long kitchen and dining room with a wall of tall units and a view out" loading="lazy"></div><figcaption class="m-text-4">Kitchen and dining — Sunset Park</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1643034738686-d69e7bc047e1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bW9kZXJuJTIwa2l0Y2hlbiUyMGludGVyaW9yJTIwd2hpdGV8ZW58MXwwfHx8MTc5MTM2NTgyMHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=260&amp;q=60" width="1600" height="1067" alt="A pale kitchen with a sink under a window and open shelves" loading="lazy"></div><figcaption class="m-text-4">Kitchen — Windsor Terrace</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1758448018619-4cbe2250b9ad?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YmF0aHJvb20lMjB0aWxlcyUyMGludGVyaW9yfGVufDF8MXx8fDE3OTEzNjU4MjF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=240&amp;q=60" width="1600" height="2134" alt="A marble-clad bathroom with a walk-in shower and a slim basin" loading="lazy"></div><figcaption class="m-text-4">Bathroom — Cobble Hill</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1756079664354-34944e001f6d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGJhdGhyb29tJTIwdGlsZXMlMjBpbnRlcmlvcnxlbnwxfDF8fHwxNzkxMzY1ODIxfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=60" width="1600" height="1867" alt="A double vanity in grey marble with copper basins and warm light" loading="lazy"></div><figcaption class="m-text-4">Bathroom — Fort Greene</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1628745423029-59d3491c0b44?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8ZGluaW5nJTIwcm9vbSUyMHdpbmRvdyUyMGxpZ2h0fGVufDF8MHx8fDE3OTEzNjU4NTB8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=260&amp;q=60" width="1600" height="1067" alt="A dining table with black metal chairs beside a wide window" loading="lazy"></div><figcaption class="m-text-4">Dining room — Kensington</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1630699375895-fe5996d163ee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTh8fGJyaWdodCUyMG9wZW4lMjBwbGFuJTIwbGl2aW5nJTIwcm9vbSUyMHJlbm92YXRlZHxlbnwxfDB8fHwxNzkxMzY1ODE5fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" width="1600" height="1067" alt="An empty white parlour with new oak floors and garden doors" loading="lazy"></div><figcaption class="m-text-4">Parlour floor — Prospect Heights</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1774199496664-a9690967be5a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YXJjaGl0ZWN0JTIwZGVzaWduZWQlMjBob21lJTIwaW50ZXJpb3J8ZW58MXwwfHx8MTc5MTM2ODA3N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=190&amp;q=60" width="1600" height="1067" alt="A living room with a black fireplace, oak-framed windows and low seating" loading="lazy"></div><figcaption class="m-text-4">Living room — Carroll Gardens</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1595327775729-266512319652?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YnJvd25zdG9uZSUyMGludGVyaW9yJTIwc3RhaXJjYXNlfGVufDF8MXx8fDE3OTEzNjU4MjN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=160&amp;q=60" width="1600" height="2400" alt="A straight timber stair rising between white walls" loading="lazy"></div><figcaption class="m-text-4">Stair — Crown Heights</figcaption></figure></li>
-    <li class="work__item"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1781545343044-c2e3ee33c365?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bWluaW1hbGlzdCUyMGludGVyaW9yJTIwbGlnaHQlMjBzaGFkb3clMjB3YWxsfGVufDF8MHx8fDE3OTEzNjU4NDV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=270&amp;q=60" width="1600" height="1067" alt="Window-frame shadows falling across a freshly plastered wall" loading="lazy"></div><figcaption class="m-text-4">Top floor — Greenpoint</figcaption></figure></li>
+  <ul class="work__sheet" data-8b-items data-8b-fixed="12">
+    <li class="work__item" style="--work-d: 0.384; --work-rx: 0.4952; --work-ry: 0.4523; --work-s: 0.1529; --work-r: -3.73deg; --work-oy: -93.59%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1669476441555-3d8d8200e5fe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8b2FrJTIwZmxvb3IlMjBpbnRlcmlvciUyMGRldGFpbHxlbnwxfDF8fHwxNzkxMzY1ODQ4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2400" alt="Oak floorboards in low sun beside a tall window" loading="lazy"></div><figcaption class="m-text-4">Living room — Clinton Hill</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.3483; --work-rx: 0.1916; --work-ry: 0.2981; --work-s: 0.2724; --work-r: -10.1845deg; --work-oy: -93.59%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1722942116037-97e84b56c990?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8b2FrJTIwZmxvb3IlMjBpbnRlcmlvciUyMGRldGFpbHxlbnwxfDF8fHwxNzkxMzY1ODQ4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2400" alt="A white panelled door opening on to a herringbone oak floor" loading="lazy"></div><figcaption class="m-text-4">Hall and doors — Ditmas Park</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.7909; --work-rx: 0.2706; --work-ry: 0.0065; --work-s: 0.1811; --work-r: 12.8745deg; --work-oy: -54.67%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1750658080060-54668f9dd29a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8a2l0Y2hlbiUyMGRldGFpbCUyMHNpbmslMjB3aW5kb3d8ZW58MXwxfHx8MTc5MTM2NTg0OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2400" alt="Morning light through a kitchen window over the sink" loading="lazy"></div><figcaption class="m-text-4">Kitchen window — Bed-Stuy</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.8023; --work-rx: -0.2034; --work-ry: -0.2417; --work-s: 0.2095; --work-r: 4.9816deg; --work-oy: -54.67%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1758565810995-bee5d73315f0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2l0Y2hlbiUyMGRldGFpbCUyMHNpbmslMjB3aW5kb3d8ZW58MXwxfHx8MTc5MTM2NTg0OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2251" alt="A long kitchen and dining room with a wall of tall units and a view out" loading="lazy"></div><figcaption class="m-text-4">Kitchen and dining — Sunset Park</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.6481; --work-rx: -0.1942; --work-ry: 0.6452; --work-s: 0.1155; --work-r: 7.0346deg; --work-oy: -18.33%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1643034738686-d69e7bc047e1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bW9kZXJuJTIwa2l0Y2hlbiUyMGludGVyaW9yJTIwd2hpdGV8ZW58MXwwfHx8MTc5MTM2NTgyMHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" width="1600" height="1067" alt="A pale kitchen with a sink under a window and open shelves" loading="lazy"></div><figcaption class="m-text-4">Kitchen — Windsor Terrace</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.3565; --work-rx: 0.0448; --work-ry: 0.3416; --work-s: 0.4188; --work-r: -5.2882deg; --work-oy: -18.33%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1758448018619-4cbe2250b9ad?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YmF0aHJvb20lMjB0aWxlcyUyMGludGVyaW9yfGVufDF8MXx8fDE3OTEzNjU4MjF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2134" alt="A marble-clad bathroom with a walk-in shower and a slim basin" loading="lazy"></div><figcaption class="m-text-4">Bathroom — Cobble Hill</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.1083; --work-rx: -0.1377; --work-ry: 0.4206; --work-s: 0.131; --work-r: -5.0483deg; --work-oy: 20.894%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1756079664354-34944e001f6d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGJhdGhyb29tJTIwdGlsZXMlMjBpbnRlcmlvcnxlbnwxfDF8fHwxNzkxMzY1ODIxfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=60" width="1600" height="1867" alt="A double vanity in grey marble with copper basins and warm light" loading="lazy"></div><figcaption class="m-text-4">Bathroom — Fort Greene</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.9952; --work-rx: -0.0811; --work-ry: -0.0534; --work-s: 0.1408; --work-r: 1.1657deg; --work-oy: 20.894%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1628745423029-59d3491c0b44?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8ZGluaW5nJTIwcm9vbSUyMHdpbmRvdyUyMGxpZ2h0fGVufDF8MHx8fDE3OTEzNjU4NTB8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" width="1600" height="1067" alt="A dining table with black metal chairs beside a wide window" loading="lazy"></div><figcaption class="m-text-4">Dining room — Kensington</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.6916; --work-rx: -0.2689; --work-ry: -0.0442; --work-s: 0.2857; --work-r: -3.5803deg; --work-oy: 57.19%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1630699375895-fe5996d163ee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTh8fGJyaWdodCUyMG9wZW4lMjBwbGFuJTIwbGl2aW5nJTIwcm9vbSUyMHJlbm92YXRlZHxlbnwxfDB8fHwxNzkxMzY1ODE5fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" width="1600" height="1067" alt="An empty white parlour with new oak floors and garden doors" loading="lazy"></div><figcaption class="m-text-4">Parlour floor — Prospect Heights</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.7706; --work-rx: 0.3376; --work-ry: 0.1948; --work-s: 0.0085; --work-r: -2.108deg; --work-oy: 57.19%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1774199496664-a9690967be5a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YXJjaGl0ZWN0JTIwZGVzaWduZWQlMjBob21lJTIwaW50ZXJpb3J8ZW58MXwwfHx8MTc5MTM2ODA3N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" width="1600" height="1067" alt="A living room with a black fireplace, oak-framed windows and low seating" loading="lazy"></div><figcaption class="m-text-4">Living room — Carroll Gardens</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.2966; --work-rx: -0.2379; --work-ry: 0.0123; --work-s: 0.1632; --work-r: -6.9919deg; --work-oy: 102.209%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1595327775729-266512319652?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YnJvd25zdG9uZSUyMGludGVyaW9yJTIwc3RhaXJjYXNlfGVufDF8MXx8fDE3OTEzNjU4MjN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2400" alt="A straight timber stair rising between white walls" loading="lazy"></div><figcaption class="m-text-4">Stair — Crown Heights</figcaption></figure></li>
+    <li class="work__item" style="--work-d: 0.3058; --work-rx: -0.2185; --work-ry: 0.0689; --work-s: 0.1174; --work-r: 8.7769deg; --work-oy: 102.209%"><figure><div class="work__photo"><img src="https://images.unsplash.com/photo-1781545343044-c2e3ee33c365?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bWluaW1hbGlzdCUyMGludGVyaW9yJTIwbGlnaHQlMjBzaGFkb3clMjB3YWxsfGVufDF8MHx8fDE3OTEzNjU4NDV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" width="1600" height="1067" alt="Window-frame shadows falling across a freshly plastered wall" loading="lazy"></div><figcaption class="m-text-4">Top floor — Greenpoint</figcaption></figure></li>
   </ul>
   </div>
 </section>
@@ -973,7 +978,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="materials-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">Five materials we keep coming back to</h2>
     <p class="materials__intro m-text-5" data-8b-motion="rise" data-8b-enter="92%"><span class="chapter m-text-8"><span class="chapter__num">05</span><span class="chapter__label">( Materials )</span></span>A small palette on purpose: fewer suppliers, fewer joints, and a house that reads as one piece.</p>
   </div>
-  <ul class="materials__strips" data-8b-items=":scope > li" data-8b-fixed="5">
+  <ul class="materials__strips" data-8b-items>
     <li class="mat"><figure><div class="mat__photo"><img src="https://images.unsplash.com/photo-1708894462826-ba3fa93b41b7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bGltZSUyMHBsYXN0ZXIlMjB3YWxsJTIwdGV4dHVyZXxlbnwxfDF8fHwxNzkxMzY1ODc1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=270&amp;q=60" width="1600" height="2844" alt="Smooth grey lime plaster with soft trowel marks" loading="lazy"></div><figcaption><h3 class="m-text-7">Lime plaster</h3><p class="m-text">Walls and ceilings in old brick houses. It breathes, so damp can leave.</p></figcaption></figure><span class="mat__tone" aria-hidden="true"></span></li>
     <li class="mat"><figure><div class="mat__photo"><img src="https://images.unsplash.com/photo-1785333765025-3796bb7d1ce2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8b2FrJTIwZmxvb3IlMjBpbnRlcmlvciUyMGRldGFpbHxlbnwxfDF8fHwxNzkxMzY1ODQ4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=360&amp;q=60" width="1600" height="2133" alt="White oak boards with a strong grain in late sun" loading="lazy"></div><figcaption><h3 class="m-text-7">White oak</h3><p class="m-text">Floors and stair treads, oiled not lacquered, so a scratch sands out.</p></figcaption></figure><span class="mat__tone" aria-hidden="true"></span></li>
     <li class="mat"><figure><div class="mat__photo"><img src="https://images.unsplash.com/photo-1789302557782-6c7be5165e06?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTV8fG1hcmJsZSUyMHRleHR1cmUlMjB3aGl0ZXxlbnwxfDF8fHwxNzkxMzY1ODc2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" width="1600" height="2400" alt="White marble tiles with grey veins laid in a grid" loading="lazy"></div><figcaption><h3 class="m-text-7">Marble</h3><p class="m-text">Bathroom walls and worktops, honed so it wears evenly.</p></figcaption></figure><span class="mat__tone" aria-hidden="true"></span></li>
@@ -989,14 +994,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 id="process-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">Built in the order a house is built</h2>
       <p class="process__intro m-text-5" data-8b-motion="rise" data-8b-enter="92%"><span class="chapter m-text-8"><span class="chapter__num">06</span><span class="chapter__label">( Order of work )</span></span>Every job runs the same five stages. You get the schedule on day one and photos every Friday.</p>
     </div>
-    <ol class="process__wall" data-8b-items=":scope > .step" data-8b-fixed="5">
-      <li class="step m-surface"><span class="step__num m-text-4">01</span><h3 class="m-text-7">Survey</h3><p class="m-text">Measured drawings, opening up, one fixed number.</p><p class="step__when m-text-4">Week 0</p></li>
-      <li class="step m-surface-3"><span class="step__num m-text-4">02</span><h3 class="m-text-7">Strip-out</h3><p class="m-text">Protection first, then everything we said would go, and nothing else.</p><p class="step__when m-text-4">Week 1</p></li>
+    <ol class="process__wall" data-8b-items data-8b-fixed="5">
+      <li class="step m-surface" style="--process-li-step-translate-from: -60vw; --process-li-step-rotate-from: -4deg"><span class="step__num m-text-4">01</span><h3 class="m-text-7">Survey</h3><p class="m-text">Measured drawings, opening up, one fixed number.</p><p class="step__when m-text-4">Week 0</p></li>
+      <li class="step m-surface-3" style="--process-li-step-translate-from: 60vw; --process-li-step-rotate-from: 4deg"><span class="step__num m-text-4">02</span><h3 class="m-text-7">Strip-out</h3><p class="m-text">Protection first, then everything we said would go, and nothing else.</p><p class="step__when m-text-4">Week 1</p></li>
       <li class="step-blank" aria-hidden="true"></li>
-      <li class="step m-surface-4"><span class="step__num m-text-4">03</span><h3 class="m-text-7">Structure</h3><p class="m-text">Steel, joists and walls, checked by the engineer before we close them up.</p><p class="step__when m-text-4">Weeks 2–5</p></li>
+      <li class="step m-surface-4" style="--process-li-step-translate-from: -60vw; --process-li-step-rotate-from: -4deg"><span class="step__num m-text-4">03</span><h3 class="m-text-7">Structure</h3><p class="m-text">Steel, joists and walls, checked by the engineer before we close them up.</p><p class="step__when m-text-4">Weeks 2–5</p></li>
       <li class="step-blank" aria-hidden="true"></li>
-      <li class="step m-surface-2"><span class="step__num m-text-4">04</span><h3 class="m-text-7">Services</h3><p class="m-text">Our own electricians and plumbers rough in, then the city inspects.</p><p class="step__when m-text-4">Weeks 4–7</p></li>
-      <li class="step m-surface"><span class="step__num m-text-4">05</span><h3 class="m-text-7">Finish</h3><p class="m-text">Plaster, floors, joinery and paint, then a snag list closed before the last invoice.</p><p class="step__when m-text-4">Weeks 7–12</p></li>
+      <li class="step m-surface-2" style="--process-li-step-translate-from: 60vw; --process-li-step-rotate-from: 4deg"><span class="step__num m-text-4">04</span><h3 class="m-text-7">Services</h3><p class="m-text">Our own electricians and plumbers rough in, then the city inspects.</p><p class="step__when m-text-4">Weeks 4–7</p></li>
+      <li class="step m-surface" style="--process-li-step-translate-from: -60vw; --process-li-step-rotate-from: -4deg"><span class="step__num m-text-4">05</span><h3 class="m-text-7">Finish</h3><p class="m-text">Plaster, floors, joinery and paint, then a snag list closed before the last invoice.</p><p class="step__when m-text-4">Weeks 7–12</p></li>
     </ol>
   </div>
 </section>
@@ -1008,11 +1013,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <span class="promise__copy m-text-6" style="--len:5" aria-hidden="true">Fixed</span>
     <span class="promise__copy m-text-6" style="--len:5" aria-hidden="true">Fixed</span>
     <span class="promise__copy m-text-6" style="--len:5" aria-hidden="true">Fixed</span>
-    <h2 id="promise-title" class="promise__word m-text-6" style="--len:5">Fixed</h2>
+    <h2 id="promise-title" class="promise__word m-text-6" style="--len:5"><span class="promise__fit">Fixed</span></h2>
   </div>
   <div class="promise__body l-grid">
     <p class="promise__intro m-text-5"><span class="chapter m-text-8"><span class="chapter__num">07</span><span class="chapter__label">( Promise )</span></span>Three things we put in writing and sign with the contract.</p>
-    <ul class="promise__list" data-8b-items=":scope > li">
+    <ul class="promise__list" data-8b-items>
       <li><span class="promise__rule" aria-hidden="true"></span><h3 class="m-text-7">Fixed price</h3><p class="m-text">The number on your survey is the number on the last invoice, unless you change the plan.</p></li>
       <li><span class="promise__rule" aria-hidden="true"></span><h3 class="m-text-7">Fixed date</h3><p class="m-text">You get a handover date before we start. If we miss it, we pay you $250 for every working day.</p></li>
       <li><span class="promise__rule" aria-hidden="true"></span><h3 class="m-text-7">Ten years</h3><p class="m-text">Structure and waterproofing are guaranteed for ten years, and the guarantee moves with the house if you sell.</p></li>
@@ -1025,17 +1030,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="crew__head l-grid">
     <h2 id="crew-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">The people who quote are the people on site</h2>
     <p class="crew__intro m-text-5"><span class="chapter m-text-8"><span class="chapter__num">08</span><span class="chapter__label">( Crew )</span></span>Fourteen of us, all on payroll. No subcontractor you have not met.</p>
-    <div class="crew__tools">
-      <span class="crew__status visually-hidden" role="status" aria-live="polite" data-message="The crew has been shuffled."></span>
-      <button class="m-btn-2 crew__shuffle" type="button" aria-controls="crew-row"><span class="m-btn-2__label">Shuffle</span></button>
-    </div>
   </div>
-  <ul id="crew-row" class="crew__row" data-8b-items=":scope > li">
-    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1679679811837-c28b2586f533?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y29uc3RydWN0aW9uJTIwd29ya2VyJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTM2NTg3OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" width="1600" height="2389" alt="Joe Brennan, smiling, in a grey work shirt" loading="lazy"></div><figcaption><span class="m-text-7">Joe Brennan</span><span class="m-text-8">Site lead · 16 years</span></figcaption></figure></li>
-    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1649219025875-382701c15558?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YXJjaGl0ZWN0JTIwd29tYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" width="1600" height="2000" alt="Ines Varga standing by a window in a black and white portrait" loading="lazy"></div><figcaption><span class="m-text-7">Ines Varga</span><span class="m-text-8">Surveyor and estimator · 9 years</span></figcaption></figure></li>
-    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1787672357797-f5fa35bb0d18?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZWxlY3RyaWNpYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=370&amp;q=60" width="1600" height="2205" alt="Kwame Asante in a blue work uniform with his arms crossed" loading="lazy"></div><figcaption><span class="m-text-7">Kwame Asante</span><span class="m-text-8">Electrician · 12 years</span></figcaption></figure></li>
-    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1660074127797-1c429fbb8cd6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZWxlY3RyaWNpYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" width="1600" height="2400" alt="Rafael Ortiz in glasses and a high-visibility vest" loading="lazy"></div><figcaption><span class="m-text-7">Rafael Ortiz</span><span class="m-text-8">Plumber · 8 years</span></figcaption></figure></li>
-    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1645564977352-10a805bbdc1b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZWxlY3RyaWNpYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" width="1600" height="2400" alt="Mehmet Kaya in a dark jacket, smiling" loading="lazy"></div><figcaption><span class="m-text-7">Mehmet Kaya</span><span class="m-text-8">Plasterer · 22 years</span></figcaption></figure></li>
+  <ul id="crew-row" class="crew__row" data-8b-items>
+    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1679679811837-c28b2586f533?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y29uc3RydWN0aW9uJTIwd29ya2VyJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTM2NTg3OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2389" alt="Joe Brennan, smiling, in a grey work shirt" loading="lazy"></div><figcaption><span class="m-text-7">Joe Brennan</span><span class="m-text-8">Site lead · 16 years</span></figcaption></figure></li>
+    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1649219025875-382701c15558?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YXJjaGl0ZWN0JTIwd29tYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2000" alt="Ines Varga standing by a window in a black and white portrait" loading="lazy"></div><figcaption><span class="m-text-7">Ines Varga</span><span class="m-text-8">Surveyor and estimator · 9 years</span></figcaption></figure></li>
+    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1787672357797-f5fa35bb0d18?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZWxlY3RyaWNpYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=60" width="1600" height="2205" alt="Kwame Asante in a blue work uniform with his arms crossed" loading="lazy"></div><figcaption><span class="m-text-7">Kwame Asante</span><span class="m-text-8">Electrician · 12 years</span></figcaption></figure></li>
+    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1660074127797-1c429fbb8cd6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZWxlY3RyaWNpYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2400" alt="Rafael Ortiz in glasses and a high-visibility vest" loading="lazy"></div><figcaption><span class="m-text-7">Rafael Ortiz</span><span class="m-text-8">Plumber · 8 years</span></figcaption></figure></li>
+    <li class="person"><figure><div class="person__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1645564977352-10a805bbdc1b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZWxlY3RyaWNpYW4lMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxMzY4MTA2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=280&amp;q=60" width="1600" height="2400" alt="Mehmet Kaya in a dark jacket, smiling" loading="lazy"></div><figcaption><span class="m-text-7">Mehmet Kaya</span><span class="m-text-8">Plasterer · 22 years</span></figcaption></figure></li>
   </ul>
 </section>
 
@@ -1045,7 +1046,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="reviews-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">What people say after handover</h2>
     <p class="reviews__intro m-text-5" data-8b-motion="rise" data-8b-enter="92%"><span class="chapter m-text-8"><span class="chapter__num">09</span><span class="chapter__label">( Reviews )</span></span>Four clients from the last two years, in their own words.</p>
   </div>
-  <ul class="reviews__stack" data-8b-items=":scope > li" data-8b-fixed="4">
+  <ul class="reviews__stack" data-8b-items data-8b-fixed="4">
     <li class="review m-surface"><blockquote class="review__body"><p class="review__quote m-text-3">“They told us the week the floor would go down, and that is the week it went down. Nobody had ever done that to us.”</p><p class="review__who"><span class="m-text-7">Priya and Sam Okafor</span><span class="m-text-4">Rear extension · Ditmas Park · 2025</span></p></blockquote></li>
     <li class="review m-surface-2"><blockquote class="review__body"><p class="review__quote m-text-3">“Joe answered every text before nine at night. The snag list had four items and they were gone in two days.”</p><p class="review__who"><span class="m-text-7">Hannah Lowe</span><span class="m-text-4">Kitchen · Park Slope · 2024</span></p></blockquote></li>
     <li class="review m-surface-3"><blockquote class="review__body"><p class="review__quote m-text-3">“We kept the 1890 stair and the plaster cornice. Three other builders wanted to rip them out.”</p><p class="review__who"><span class="m-text-7">Daniel Reyes</span><span class="m-text-4">Restoration · Crown Heights · 2024</span></p></blockquote></li>
@@ -1059,7 +1060,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="faq-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">Before you call</h2>
     <p class="faq__intro m-text-5" data-8b-motion="rise" data-8b-enter="92%"><span class="chapter m-text-8"><span class="chapter__num">10</span><span class="chapter__label">( Questions )</span></span>The six things people ask us first.</p>
   </div>
-  <div class="faq__list" data-8b-items=":scope > details">
+  <div class="faq__list" data-8b-items>
     <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%"><summary class="faq__q"><span class="faq__label m-text-8">( Area )</span><span class="m-text-7">Where do you work?</span><span class="faq__sign" aria-hidden="true"></span></summary><div class="faq__a"><p class="m-text">Brooklyn and the western half of Queens. For a whole-house job we also travel to Manhattan and Jersey City.</p></div></details>
     <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%"><summary class="faq__q"><span class="faq__label m-text-8">( Size )</span><span class="m-text-7">What is the smallest job you take?</span><span class="faq__sign" aria-hidden="true"></span></summary><div class="faq__a"><p class="m-text">A single bathroom. We do not take repairs or handyman work; we are not set up to do them well.</p></div></details>
     <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%"><summary class="faq__q"><span class="faq__label m-text-8">( Permits )</span><span class="m-text-7">Who deals with permits and inspections?</span><span class="faq__sign" aria-hidden="true"></span></summary><div class="faq__a"><p class="m-text">We do. Our expediter files the drawings, books every inspection and keeps the permit in your window.</p></div></details>
@@ -1081,9 +1082,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <dt class="m-text-8">Email</dt><dd class="m-text"><a data-8b-placeholder="email" class="m-link" href="mailto:hello@ashlarbuild.example">hello@ashlarbuild.example</a></dd>
         <dt class="m-text-8">Hours</dt><dd class="m-text">Monday to Friday, 7:30–17:00. Saturdays by appointment.</dd>
       </dl>
-      <figure class="contact__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1649560065937-8405481a53d8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YnJvb2tseW4lMjBicm93bnN0b25lfGVufDF8MXx8fDE3OTEzNjU4NDd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=690&amp;q=60" width="1600" height="2591" alt="A row of Brooklyn brownstones with bay windows and stoops" loading="lazy"></figure>
+      <figure class="contact__photo" data-8b-motion="frame"><img src="https://images.unsplash.com/photo-1649560065937-8405481a53d8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YnJvb2tseW4lMjBicm93bnN0b25lfGVufDF8MXx8fDE3OTEzNjU4NDd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" width="1600" height="2591" alt="A row of Brooklyn brownstones with bay windows and stoops" loading="lazy"></figure>
     </div>
-    <form data-8b-placeholder="form" class="contact__form" action="#" method="post" novalidate>
+    <form data-8b-placeholder="form" class="contact__form" action="#" method="post">
       <span class="contact__sheet" aria-hidden="true"></span>
       <div class="m-dim contact__width" data-8b-motion="measure" data-8b-enter="86%" aria-hidden="true"><span class="m-dim__line"></span><span class="m-dim__label">Half a day on site</span></div>
       <div class="m-dim-2 contact__height" data-8b-motion="measure" data-8b-enter="86%" aria-hidden="true"><span class="m-dim-2__line"></span><span class="m-dim-2__label">One fixed number</span></div>
@@ -1118,172 +1119,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="footer__legal m-text-4"><p>Licensed home improvement contractor, NYC license 0000000. Insured to $2,000,000.</p><p>© 2026 Ashlar Build LLC · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p></div>
 </footer>
 
-<script data-8b-part="section-script:nav">
+<script data-8b-part="8b">
 (() => {
-  const root = document.getElementById('nav');
-  const bar = root && root.querySelector('.nav__bar');
-  if (!bar) return;
-  const num = bar.querySelector('.nav__num');
-  const label = bar.querySelector('.nav__label');
-  const index = root.querySelector('.index');
-  const openButton = bar.querySelector('.nav__index');
-  const closeButton = index && index.querySelector('.index__close');
-  const sections = [...document.querySelectorAll('main > section[data-8b-section]')];
-  let current = 0;
-  const show = i => {
-    current = i;
-    const chapter = sections[i] && sections[i].querySelector('.chapter');
-    if (!chapter) return;
-    const n = chapter.querySelector('.chapter__num');
-    const l = chapter.querySelector('.chapter__label');
-    if (n && num) num.textContent = n.textContent;
-    if (l && label) label.textContent = l.textContent;
-  };
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) show(sections.indexOf(entry.target));
-    }), { rootMargin: '-50% 0px -50% 0px' });
-    sections.forEach(section => observer.observe(section));
-  }
-  const go = target => {
-    if (!target) return;
-    if (window.lenis) window.lenis.scrollTo(target, { offset: 0 });
-    else target.scrollIntoView();
-  };
-  bar.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
-    const next = Math.min(sections.length - 1, Math.max(0, current + Number(button.dataset.step)));
-    go(sections[next]);
-  }));
-  let lastY = window.scrollY, travel = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY, delta = y - lastY;
-    lastY = y;
-    if (!delta || (index && !index.hidden)) return;
-    if (Math.sign(delta) !== Math.sign(travel)) travel = 0;
-    travel += delta;
-    if (y < 120 || travel < -32) bar.classList.remove('is-hidden');
-    else if (travel > 32) bar.classList.add('is-hidden');
-  }, { passive: true });
-  if (!index || !openButton || !closeButton) return;
-  const open = () => {
-    index.hidden = false;
-    openButton.setAttribute('aria-expanded', 'true');
-    bar.classList.remove('is-hidden');
-    if (window.lenis) window.lenis.stop();
-    closeButton.focus();
-  };
-  const close = (returnFocus = true) => {
-    index.hidden = true;
-    openButton.setAttribute('aria-expanded', 'false');
-    if (window.lenis) window.lenis.start();
-    if (returnFocus) openButton.focus();
-  };
-  openButton.addEventListener('click', open);
-  closeButton.addEventListener('click', () => close());
-  index.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
-  index.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    event.preventDefault();
-    close(false);
-    go(target);
-  }));
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const wall = document.querySelector('#opening .wall');
-  if (!wall || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entry]) => wall.classList.toggle('is-paused', !entry.isIntersecting)).observe(wall);
-})();
-</script>
-<script data-8b-part="section-script:crew">
-(() => {
-  const row = document.getElementById('crew-row');
-  const button = document.querySelector('#crew .crew__shuffle');
-  const status = document.querySelector('#crew .crew__status');
-  if (!row || !button) return;
-  button.addEventListener('click', () => {
-    const items = [...row.children];
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [items[i], items[j]] = [items[j], items[i]];
-    }
-    items.forEach(item => row.appendChild(item));
-    if (status) status.textContent = status.dataset.message || '';
-  });
-})();
-</script>
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .contact__form');
-  if (!form) return;
-  const status = form.querySelector('.contact__status');
-  const ok = document.getElementById('contact-ok');
-  const error = document.getElementById('contact-error');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const filled = name => String(data.get(name) || '').trim();
-    const valid = filled('name') && (filled('email') || filled('phone'));
-    const message = valid ? ok : error;
-    if (status && message) status.textContent = message.content.textContent.trim();
-    if (valid) form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1297,179 +1207,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:process-courses">
-motionKit.scene('process-courses', () => {
-  const section = document.getElementById('process');
-  const wall = section.querySelector('.process__wall');
-  if (!wall) throw new Error('process-courses: missing nodes');
-  const blocks = [...wall.children], steps = blocks.filter(block => block.matches('.step'));
-  const total = blocks.length * 0.7 + 0.6;
-  blocks.forEach((block, i) => motionKit.set(block, {
-    '--process-side-w': i % 2 ? 1 : -1, '--process-a': i * 0.7 / total, '--process-b': (i * 0.7 + 1) / total
-  }));
-  steps.forEach((step, i) => motionKit.set(step, { '--process-side-n': i % 2 ? 1 : -1 }));
-});
-</script>
-<script data-8b-part="scene-script:materials-fan">
-motionKit.scene('materials-fan', () => {
-  const section = document.getElementById('materials');
-  const list = section.querySelector('.materials__strips');
-  if (!list) throw new Error('materials-fan: missing nodes');
-  motionKit.measure(() => {
-    const items = [...list.querySelectorAll(':scope > .mat')];
-    const wide = matchMedia('(width >= 800px)').matches;
-    const n = items.length, band = wide ? 26 : 16;
-    const total = Math.max((n - 1) * 0.06 + 1, 0.6 + (n - 1) * 0.06 + 0.35);
-    items.forEach((item, i) => {
-      motionKit.set(item, wide
-        ? { '--materials-x': `${list.clientWidth - (n - i) * band - item.offsetLeft}px`, '--materials-y': '0px', '--materials-cr': `${item.offsetWidth - band}px`, '--materials-cb': '0px' }
-        : { '--materials-x': '0px', '--materials-y': `${i * band - item.offsetTop}px`, '--materials-cr': '0px', '--materials-cb': `${item.offsetHeight - band}px` });
-      motionKit.set(item, {
-        '--materials-a': i * 0.06 / total, '--materials-b': (i * 0.06 + 1) / total,
-        '--materials-ta': (0.6 + i * 0.06) / total, '--materials-tb': (0.95 + i * 0.06) / total
-      });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:work-gather">
-motionKit.scene('work-gather', () => {
-  const section = document.getElementById('work');
-  const sheet = section.querySelector('.work__sheet');
-  if (!sheet) throw new Error('work-gather: missing nodes');
-  const rand = i => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
-  motionKit.measure(() => {
-    const items = [...sheet.querySelectorAll(':scope > .work__item')];
-    const wide = matchMedia('(width > 800px)').matches;
-    const steps = items.map((item, i) => {
-      const depth = rand(i), at = wide ? 0.04 * depth : 0;
-      return { at, end: at + 0.5 + depth * 0.4, caption: 0.86 + i * 0.004 };
-    });
-    const total = Math.max(wide ? 1.08 : 0, ...steps.map(s => Math.max(s.end, s.caption + 0.12)));
-    items.forEach((item, i) => {
-      const x = (item.offsetLeft + item.offsetWidth / 2 - sheet.clientWidth / 2) * (wide ? 0.55 : 1.05) + (rand(i + 7) - 0.5) * innerWidth * 0.3;
-      const y = wide
-        ? (rand(i + 3) - 0.35) * innerHeight * 0.9 + (item.offsetTop + item.offsetHeight / 2 - sheet.offsetHeight / 2) * 0.6
-        : (0.3 + rand(i)) * innerHeight * 0.6 + (item.offsetTop + item.offsetHeight / 2 - sheet.offsetHeight / 2) * 0.35;
-      const { at, end, caption } = steps[i];
-      motionKit.set(item, {
-        '--work-x': `${x}px`, '--work-y': `${y}px`,
-        '--work-s': (wide ? 0.55 : 0.34) + rand(i + 11) * 0.5, '--work-r': `${(rand(i + 5) - 0.5) * 26}deg`,
-        '--work-a': at / total, '--work-b': end / total,
-        '--work-ca': caption / total, '--work-cb': (caption + 0.12) / total
-      });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:services-index">
-motionKit.scene('services-index', () => {
-  const section = document.getElementById('services');
-  const frame = section.querySelector('.services__frame');
-  const list = section.querySelector('.services__list');
-  if (!frame || !list) throw new Error('services-index: missing nodes');
-  motionKit.measure(() => {
-    const rows = [...list.querySelectorAll(':scope > .svc')];
-    const n = Math.min(rows.length, frame.querySelectorAll(':scope > img').length);
-    if (n < 2) return;
-    const first = rows[0], last = rows[n - 1];
-    const start = first.offsetHeight / 2;
-    const span = last.offsetTop - first.offsetTop + last.offsetHeight / 2 - start;
-    motionKit.set(section, { '--services-start': `${start}px`, '--services-unit': `${span / (n - 1)}px` });
-  });
-});
-</script>
-<script data-8b-part="scene-script:promise-stack">
-motionKit.scene('promise-stack', () => {
-  const section = document.getElementById('promise');
-  const type = section.querySelector('.promise__type');
-  if (!type) throw new Error('promise-stack: missing nodes');
-  motionKit.track(type, 'top 95%', 'top 28%', progress => section.classList.toggle('is-narrow', progress >= 0.5));
-});
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene('opening', () => {
-  const section = document.getElementById('opening');
-  const ground = section.querySelector('.opening__ground');
-  const wall = section.querySelector('.wall');
-  const courses = [...wall.querySelectorAll('.wall__course')];
-  if (!ground || !courses.length) throw new Error('opening: missing nodes');
-  courses.forEach((course, c) => course.querySelectorAll('.wall__block').forEach((block, i) => motionKit.set(block, { '--opening-c': c, '--opening-i': i })));
-  motionKit.measure(() => {
-    const g = motionKit.box(ground), w = motionKit.box(wall);
-    motionKit.set(ground, {
-      '--opening-hole-l0': `${w.x - g.x}px`, '--opening-hole-t0': `${w.y - g.y}px`,
-      '--opening-hole-r0': `${w.x + w.w - g.x}px`, '--opening-hole-b0': `${w.y + w.h - g.y}px`
-    });
-  });
-});
 </script>
 </body>
 </html>
