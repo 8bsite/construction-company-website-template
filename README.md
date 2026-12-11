@@ -63,7 +63,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=const
 ## Questions
 
 **Is this a free construction company website template I can build for a customer's firm?**  
-Yes. The code carries the MIT license, so a builder or a freelance designer may put it on a firm's own site or a customer's with no fee. Photos are Unsplash images and fonts are Google Fonts, both listed in CREDITS.md. The twelve project photos and five portraits are stock pictures, so replace them before launch. It is also [a template repository you can copy](https://8b.com/templates/github/).
+Yes. The code carries the MIT license, so a builder or a freelance designer may put it on a firm's own site or a customer's with no fee. Photos are Unsplash images and fonts are Google Fonts, both listed in CREDITS.md. The twelve project photos and five portraits are stock pictures, so replace them before launch. It is also a repository you can copy as a [GitHub website template](https://8b.com/templates/github/) for a construction company.
 
 **Does the site-visit form send requests?**  
 No. The form takes a name, phone, email, house address, kind of job and a note, and wants a name plus an email or a phone number before it shows a thank-you line and empties its fields. Until Formspree or Netlify Forms is connected nothing leaves the page; otherwise strip the form and keep only the email link. Reword the promise of a call within one working day as well.
@@ -79,6 +79,15 @@ Choose this construction company template for a firm that renovates and extends 
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/construction-company-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 
