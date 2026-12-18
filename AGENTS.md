@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Red (--color-7) is used only for measuring marks, link hover lines and focus outlines; keep it off large areas and body text.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ffffff (white page background), `--color-2` #0c0c0c (black text, buttons, gallery and footer), `--color-3` #f2f2f2 (light grey panels and form sheet), `--color-4` #dcdcdc (pale grey hairlines and blocks), `--color-5` #444444 (dark grey blocks and button hover), `--color-6` #2a2a2a (charcoal cards and blocks), `--color-7` #d4351c (red measuring marks, link hover lines and focus outlines), `--color-8` #6b6b6b (grey small labels); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
